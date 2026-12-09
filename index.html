@@ -292,11 +292,120 @@ header.nav{background:#faf7f2f5;border-bottom:1px solid #d8ccc6}
 }
 @media(max-width:640px){.step-sheet{padding:19px}}
 @media(prefers-reduced-motion:reduce){.steps .route .progress{stroke-dasharray:none!important;stroke-dashoffset:0!important}}
-#service-page{display:table;margin-top:15px}.transfer-page{display:table;color:var(--wine);text-decoration:underline;text-underline-offset:4px;margin:12px 0}.svc h3:after{content:" ↗";font-size:.65em;color:var(--wine)}.svc:focus-visible{outline:2px solid var(--wine);outline-offset:3px}</style>
+#service-page{display:table;margin-top:15px}.transfer-page{display:table;color:var(--wine);text-decoration:underline;text-underline-offset:4px;margin:12px 0}.svc h3:after{content:" ↗︎";font-size:.65em;color:var(--wine)}.svc:focus-visible{outline:2px solid var(--wine);outline-offset:3px}/* White surfaces, an ink-coloured masthead and burgundy archival details. */
+:root {
+  --bg:#fff;
+  --bg-soft:#fff;
+  --ink:#272528;
+  --ink-2:#3d373b;
+  --muted:#655d62;
+  --muted-2:#72676d;
+  --paper-edge:#dedadd;
+  --blue-soft:#f5edf0;
+  --orange-soft:#f8f0f1;
+  --line:#dedadd;
+  --line-2:#ece9eb;
+  --maxw:1340px;
+}
+body, .hero, .sec, .sec-soft, footer {background:#fff}
+header.nav {background:rgba(255,255,255,.96);border-color:#e8e4e6}
+.announce {background:#562337}
+.announce .wrap {height:33px;font-size:12px;font-weight:550}
+nav.links a {font-weight:600}
+.btn-primary {background:#703044;box-shadow:none}
+.btn {border-radius:2px}
+.eyebrow {letter-spacing:.145em;font-weight:650}
+.hero h1 {line-height:1.07;letter-spacing:-.06em;font-weight:650}
+.hero h1 em {font-family:Georgia,"Noto Serif",serif;font-weight:400;font-style:italic;letter-spacing:-.045em;line-height:1.08;color:#703044}
+.hero h1 em::after {display:none}
+.hero .lead {max-width:39ch;line-height:1.64;color:#595157}
+.hero .hero-cta .link-arrow {border-bottom:1px solid #cbb8bf;padding:4px 0;font-weight:600}
+.hero .trust {border-top:1px solid #e6e1e4}
+.hero .trust .ti {color:#4c4549}
+.hero-photograph {border-radius:1px;background:#e6e3e5}
+.photo-frames img {filter:saturate(.91)}
+.photo-controls {border-radius:2px;background:#fff;color:#542638;box-shadow:0 3px 18px #32232c20;padding:0 4px}
+.photo-controls button {font-size:17px}
+.photo-controls button:hover {color:#703044;background:#f6eff1}
+.photo-controls button:focus-visible {outline-color:#703044;border-radius:2px}
+.photo-stage .cabinet {background:#fff;border-color:#d3cbd0}
+.photo-stage .cabinet:before {background:#f8f5f6;border-color:#d3cbd0}
+.photo-stage .folder {background:linear-gradient(125deg,#fff,#f8f6f7);border-color:#e4dce0;border-bottom-color:#ccc2c7}
+.photo-stage .folder:hover,.photo-stage .folder:focus-visible {background:#fff;outline-color:#a26d7c}
+.photo-stage .cab-head {color:#663948}
+.sec + .sec {border-top:1px solid #ece9eb}
+.sec-head {margin-bottom:clamp(30px,4.3vw,60px)}
+.sec-head h2,.office h2 {font-weight:580;line-height:1.12;letter-spacing:-.047em}
+#pelates .tabs {border-bottom:1px solid #dedadd;gap:0;margin-bottom:27px}
+#pelates .tab {border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:#595157;box-shadow:none;font-weight:600;padding:12px clamp(12px,2.1vw,30px)}
+#pelates .tab.active {border-bottom-color:#703044;color:#703044}
+#pelates .tab:hover {color:#703044;background:#faf7f8}
+#tabBody {border-radius:0;border:1px solid #e7e3e5;box-shadow:none}
+.profile-copy {background:#fff}
+.work-split dt,.case-notes dt {font-weight:650}
+#ypiresies .svc h3:after {font-family:Arial,sans-serif;font-weight:400}
+#ypiresies .svc:hover h3 {color:#703044}
+#ypiresies .switch-note,.case-example,.case-layout,.case-notes {background:#fff}
+.step-sheet,.dl,.guide,.b-body,.file-sheet {background:#fff}
+.step-sheet {border-color:#dcd7da;border-radius:2px}
+#office .guide,.browser {background:#fff;border-color:#d8cfd4;box-shadow:2px 3px #f4f2f3,4px 5px #d9d4d7;border-radius:1px}
+.sheet-head {background:#f7f5f6}
+.inputs input,.guide select,#worksheet select {background:#faf9fa}
+.dl,.dl.show {border:1px solid #e4dfe2;border-top:2px solid #703044;border-radius:2px;box-shadow:none}
+.dl .tag {color:#703044;background:#f5edf0}
+#epikoinonia .cta {background:#542437;border-radius:1px}
+footer {border-top:1px solid #dedadd}
+@media(min-width:961px) {
+  .hero {padding:clamp(30px,3.6vw,62px) 0 clamp(52px,5.3vw,88px)}
+  .hero>.wrap {max-width:1520px;padding-left:max(36px,calc((100% - 1268px)/2));padding-right:clamp(32px,3.7vw,62px)}
+  .hero-grid {grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(34px,4.1vw,68px)}
+  .hero h1 {font-size:clamp(49px,4.9vw,78px);margin:22px 0 14px}
+  .hero .lead {font-size:clamp(16px,1.3vw,20px);margin-top:16px}
+  .hero-cta {gap:18px;margin-top:26px}
+  .hero-cta .btn {padding:13px 17px}
+  .hero .trust {margin-top:34px;padding-top:17px}
+  .stage.photo-stage {height:clamp(450px,40vw,580px)}
+  .hero-photograph {inset:0 0 26px 0}
+  .photo-stage .device {right:-12px;width:clamp(205px,16vw,255px)}
+  .photo-stage .cabinet {box-shadow:1px 3px #ccc2c8,4px 6px #eee9ec,8px var(--cabinet-height,18px) var(--cabinet-blur,29px) #30212838}
+  section.sec {padding:clamp(70px,7.8vw,115px) 0}
+  #ypiresies>.wrap {display:grid;grid-template-columns:.66fr 1.34fr;gap:35px 7%;align-items:start}
+  #ypiresies .sec-head {margin:0}
+  #ypiresies .switch-note {grid-column:1/-1;margin-top:0}
+  #ypiresies .svc-grid {gap:0 5%}
+  #ypiresies .svc {column-gap:8px;grid-template-columns:1.7rem minmax(0,1fr);padding:20px 0}
+  #ypiresies .svc h3 {font-size:clamp(19px,1.55vw,24px)}
+}
+@media(min-width:641px) and (max-width:960px) {
+  .hero-grid {grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:27px}
+  .hero h1 {font-size:clamp(41px,5.7vw,55px)}
+  .hero .lead {font-size:16px}
+  .stage.photo-stage {height:clamp(345px,52vw,450px)}
+  .hero-photograph {inset:0 3px 34px 0}
+  .photo-stage .device {max-width:74%;width:193px;right:-5px}
+  .hero .trust {margin-top:20px}.hero .hero-cta{gap:12px}
+}
+@media(max-width:640px) {
+  .hero {padding-top:25px}
+  .hero h1 {font-size:clamp(46px,10.8vw,66px);margin-block:10px 18px}
+  .hero-photograph {inset:0 0 36px 0}
+  .photo-stage .cabinet {box-shadow:1px 3px #ccc2c8,3px 5px #eee9ec,6px 11px 16px #30212828}
+  #pelates .tabs {display:grid;grid-template-columns:1fr 1fr}
+  #pelates .tab {padding:11px 6px;min-height:44px;text-align:left;font-size:14px}
+  .announce .wrap {min-height:34px;height:auto}
+}
+@media print {#office .guide {border:0;box-shadow:none}}
+
+#file-dialog{background:#f7f6f7;border-color:#d9d1d5;border-top-color:var(--file-tone)}
+#file-dialog .file-sheet{border-color:#ded8db}
+#file-dialog #close-file{background:#fff}
+#file-dialog .file-insert{border-color:#e1dbde}
+#ypiresies .switch-note{border-block:1px solid var(--paper-edge)}
+</style>
 <link rel="icon" type="image/svg+xml" href="brand/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="brand/touch-icon.png">
 <meta name="theme-color" content="#703044">
-</head>
+<link rel="stylesheet" href="/static/finder.css"><script defer src="/static/finder.js"></script><link rel="stylesheet" href="/static/gallery.css"><script defer src="/static/gallery.js"></script></head>
 <body id="top">
 
 <div class="announce">
@@ -309,7 +418,7 @@ header.nav{background:#faf7f2f5;border-bottom:1px solid #d8ccc6}
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="identity-link" href="#top" aria-label="Αρχική · Παναγιώτης Γεωργίτσος"><img class="identity-lockup" src="brand/wordmark.svg" alt="Παναγιώτης Γεωργίτσος · Λογιστικό γραφείο"></a>
-    <nav class="links" id="primary-navigation" aria-label="Κύρια πλοήγηση"><a href="/grafeio/">Το γραφείο</a><a href="/ypiresies/">Υπηρεσίες</a><a href="/ergaleia/">Εργαλεία</a><a href="/prothesmies/">Προθεσμίες</a><a href="/epikoinonia/">Επικοινωνία</a></nav>
+    <nav class="links" id="primary-navigation" aria-label="Κύρια πλοήγηση"><a href="/grafeio/">Το γραφείο</a><a href="/ypiresies/">Υπηρεσίες</a><a href="/ergaleia/">Εργαλεία</a><a href="/prothesmies/">Προθεσμίες</a><a href="/epikoinonia/">Επικοινωνία</a></nav><button type="button" data-finder aria-label="Αναζήτηση στο site" aria-haspopup="dialog" title="Αναζήτηση (Ctrl / ⌘ K)"><span class="finder-lens" aria-hidden="true"></span></button>
     <a href="/epikoinonia/" class="btn btn-primary">Κλείστε ραντεβού</a>
     <button type="button" aria-label="Μενού πλοήγησης" aria-controls="primary-navigation" aria-expanded="false" class="menu-toggle"><span aria-hidden="true">☰</span></button>
   </div>
@@ -343,7 +452,7 @@ header.nav{background:#faf7f2f5;border-bottom:1px solid #d8ccc6}
           </div>
         </div>
         <div class="device" id="device">
-          <div class="cabinet"><div class="cab-head"><span class="file-brand"><img src="brand/mark.svg" alt="">ΑΡΧΕΙΟ ΓΡΑΦΕΙΟΥ</span><span>01—04</span></div><div class="folders"><button type="button" aria-haspopup="dialog" data-folder="0" class="folder" style="--i:0"><span class="folder-index">01</span><strong>ΦΠΑ</strong><small>Βιβλία & δηλώσεις</small><span class="open-arrow">↗</span></button><button type="button" aria-haspopup="dialog" data-folder="1" class="folder" style="--i:1"><span class="folder-index">02</span><strong>ΕΦΚΑ</strong><small>Ασφαλιστικές εισφορές</small><span class="open-arrow">↗</span></button><button type="button" aria-haspopup="dialog" data-folder="2" class="folder" style="--i:2"><span class="folder-index">03</span><strong>Μισθοδοσία</strong><small>Προσωπικό & αποδοχές</small><span class="open-arrow">↗</span></button><button type="button" aria-haspopup="dialog" data-folder="3" class="folder" style="--i:3"><span class="folder-index">04</span><strong>Ε1</strong><small>Φορολογική δήλωση</small><span class="open-arrow">↗</span></button></div></div>
+          <div class="cabinet"><div class="cab-head"><span class="file-brand"><img src="brand/mark.svg" alt="">ΑΡΧΕΙΟ ΓΡΑΦΕΙΟΥ</span><span>01—04</span></div><div class="folders"><button type="button" aria-haspopup="dialog" data-folder="0" class="folder" style="--i:0"><span class="folder-index">01</span><strong>ΦΠΑ</strong><small>Βιβλία & δηλώσεις</small><span class="open-arrow" aria-hidden="true">↗︎</span></button><button type="button" aria-haspopup="dialog" data-folder="1" class="folder" style="--i:1"><span class="folder-index">02</span><strong>ΕΦΚΑ</strong><small>Ασφαλιστικές εισφορές</small><span class="open-arrow" aria-hidden="true">↗︎</span></button><button type="button" aria-haspopup="dialog" data-folder="2" class="folder" style="--i:2"><span class="folder-index">03</span><strong>Μισθοδοσία</strong><small>Προσωπικό & αποδοχές</small><span class="open-arrow" aria-hidden="true">↗︎</span></button><button type="button" aria-haspopup="dialog" data-folder="3" class="folder" style="--i:3"><span class="folder-index">04</span><strong>Ε1</strong><small>Φορολογική δήλωση</small><span class="open-arrow" aria-hidden="true">↗︎</span></button></div></div>
         </div>
       </div>
     </div>
