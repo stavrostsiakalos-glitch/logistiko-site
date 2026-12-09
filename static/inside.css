@@ -54,3 +54,7 @@
 @media print{
  .ihero,.ihero.plain,.ibody{padding:8px 0}.ihero h1{font-size:28px}.guide{border:0;box-shadow:none;padding:0}.guide #list-result{margin:8px 0}
 }
+/* Keep the keyboard indicator inside the field, clear of the guide labels. */
+.guide label>select{margin-block-start:8px;border-radius:8px}
+.guide select:focus-visible{outline:2px solid #803f56;outline-offset:-2px}
+@media(forced-colors:active){.guide select:focus-visible{outline-color:Highlight}}
