@@ -18,7 +18,7 @@
     .service-concierge select,.service-concierge select::picker(select){appearance:base-select}
     .service-concierge select{display:flex;align-items:center}
     .service-concierge select::picker-icon{display:none}
-    .service-concierge select::picker(select){box-sizing:border-box;border:1px solid #ddcdd3;border-radius:10px;padding:4px;background:white;color:#282329;box-shadow:0 8px 22px #31152222}
+    .service-concierge select::picker(select){position-area:block-end span-inline-end;position-try-order:normal;position-try-fallbacks:--concierge-above;margin-block:4px;box-sizing:border-box;border:1px solid #ddcdd3;border-radius:10px;padding:4px;background:white;color:#282329;box-shadow:0 8px 22px #31152222}
     .service-concierge option{min-height:38px;padding:7px 10px;border-radius:6px}
     .service-concierge option:is(:checked,:focus-visible){background:#f5eaf0;color:#62243d}
     .service-concierge option:hover{background:#faf3f6}
@@ -29,3 +29,5 @@
 @media(max-width:940px){.service-concierge .concierge-layout{grid-template-columns:1fr;row-gap:16px}.service-concierge h2 em{display:inline}.service-concierge .concierge-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}}
 @media(max-width:620px){.service-concierge .concierge-form{grid-template-columns:1fr;gap:12px}.service-concierge select{font-size:16px}.service-concierge button{justify-self:start;min-width:142px;margin-top:2px}.service-concierge .concierge-layout{padding-block:24px}}
 @media(prefers-reduced-motion:reduce){.service-concierge button span{transition:none}.service-concierge button:hover span{transform:none}}
+
+@position-try --concierge-above {position-area:block-start span-inline-end;margin-block:4px 30px}
