@@ -405,7 +405,7 @@ footer {border-top:1px solid #dedadd}
 <link rel="icon" type="image/svg+xml" href="brand/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="brand/touch-icon.png">
 <meta name="theme-color" content="#703044">
-<link rel="stylesheet" href="/static/finder.css"><script defer src="/static/finder.js"></script><link rel="stylesheet" href="/static/gallery.css"><script defer src="/static/gallery.js"></script></head>
+<link rel="stylesheet" href="/static/finder.css"><script defer src="/static/finder.js"></script><link rel="stylesheet" href="/static/gallery.css"><script defer src="/static/gallery.js"></script><link rel="stylesheet" href="/static/arrival.css"><link rel="stylesheet" href="/static/concierge.css"><script defer src="/static/concierge.js"></script></head>
 <body id="top">
 
 <div class="announce">
@@ -452,10 +452,38 @@ footer {border-top:1px solid #dedadd}
           </div>
         </div>
         <div class="device" id="device">
-          <div class="cabinet"><div class="cab-head"><span class="file-brand"><img src="brand/mark.svg" alt="">ΑΡΧΕΙΟ ΓΡΑΦΕΙΟΥ</span><span>01—04</span></div><div class="folders"><button type="button" aria-haspopup="dialog" data-folder="0" class="folder" style="--i:0"><span class="folder-index">01</span><strong>ΦΠΑ</strong><small>Βιβλία & δηλώσεις</small><span class="open-arrow" aria-hidden="true">↗︎</span></button><button type="button" aria-haspopup="dialog" data-folder="1" class="folder" style="--i:1"><span class="folder-index">02</span><strong>ΕΦΚΑ</strong><small>Ασφαλιστικές εισφορές</small><span class="open-arrow" aria-hidden="true">↗︎</span></button><button type="button" aria-haspopup="dialog" data-folder="2" class="folder" style="--i:2"><span class="folder-index">03</span><strong>Μισθοδοσία</strong><small>Προσωπικό & αποδοχές</small><span class="open-arrow" aria-hidden="true">↗︎</span></button><button type="button" aria-haspopup="dialog" data-folder="3" class="folder" style="--i:3"><span class="folder-index">04</span><strong>Ε1</strong><small>Φορολογική δήλωση</small><span class="open-arrow" aria-hidden="true">↗︎</span></button></div></div>
+          <div class="cabinet"><div class="cab-head"><span class="file-brand"><img src="brand/mark.svg" alt="">ΑΡΧΕΙΟ ΓΡΑΦΕΙΟΥ</span><span>01—04</span></div><div class="folders"><button type="button" aria-haspopup="dialog" data-folder="0" class="folder" style="--i:0"><span class="folder-index">01</span><strong>ΦΠΑ</strong><small>Βιβλία & δηλώσεις</small><span class="open-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 12.5l9-9m-7 0h7v7"/></svg></span></button><button type="button" aria-haspopup="dialog" data-folder="1" class="folder" style="--i:1"><span class="folder-index">02</span><strong>ΕΦΚΑ</strong><small>Ασφαλιστικές εισφορές</small><span class="open-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 12.5l9-9m-7 0h7v7"/></svg></span></button><button type="button" aria-haspopup="dialog" data-folder="2" class="folder" style="--i:2"><span class="folder-index">03</span><strong>Μισθοδοσία</strong><small>Προσωπικό & αποδοχές</small><span class="open-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 12.5l9-9m-7 0h7v7"/></svg></span></button><button type="button" aria-haspopup="dialog" data-folder="3" class="folder" style="--i:3"><span class="folder-index">04</span><strong>Ε1</strong><small>Φορολογική δήλωση</small><span class="open-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 12.5l9-9m-7 0h7v7"/></svg></span></button></div></div>
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="service-concierge" aria-labelledby="concierge-title">
+  <div class="wrap concierge-layout">
+    <h2 id="concierge-title">Πώς μπορούμε να <em>βοηθήσουμε;</em></h2>
+    <form class="concierge-form" action="/ypiresies/">
+      <div class="concierge-field">
+        <label for="concierge-profile">Είμαι</label>
+        <select id="concierge-profile">
+          <option value="freelancer">Ελεύθερος επαγγελματίας</option>
+          <option value="company">Εκπρόσωπος εταιρείας</option>
+          <option value="individual">Ιδιώτης</option>
+          <option value="startup">Νέος επιχειρηματίας</option>
+        </select>
+      </div>
+      <div class="concierge-field">
+        <label for="concierge-need">Με ενδιαφέρει</label>
+        <select id="concierge-need">
+          <option value="/ypiresies/vivlia-fpa/">Βιβλία και ΦΠΑ</option>
+          <option value="/ypiresies/efka/">Ασφαλιστικές εισφορές</option>
+          <option value="/ypiresies/forologikes-diloseis/">Φορολογική δήλωση</option>
+          <option value="/allagi-logisti/">Αλλαγή λογιστή</option>
+        </select>
+      </div>
+      <button type="submit">Συνέχεια <span aria-hidden="true">→</span></button>
+      <span role="status" class="concierge-status"></span>
+    </form>
   </div>
 </section>
 

@@ -23,7 +23,11 @@
     <figure class="pg-gallery-figure">
       <div class="pg-gallery-stage"><img alt=""></div>
       <figcaption class="pg-gallery-caption">
-        <span class="pg-gallery-note" aria-live="polite" aria-atomic="true"></span>
+        <div class="pg-gallery-copy" aria-live="polite" aria-atomic="true">
+          <strong class="pg-gallery-subject"></strong>
+          <span class="pg-gallery-note"></span>
+        </div>
+        <div class="pg-gallery-strip" role="group" aria-label="Επιλογή φωτογραφίας"></div>
         <span class="pg-gallery-nav">
           <button type="button" aria-label="Προηγούμενη φωτογραφία">←</button>
           <span class="pg-gallery-count" aria-hidden="true"></span>
@@ -37,11 +41,39 @@
   const count = viewer.querySelector('.pg-gallery-count');
   const [previous, next] = viewer.querySelectorAll('.pg-gallery-nav button');
   const close = viewer.querySelector('.pg-gallery-close');
+  const strip = viewer.querySelector('.pg-gallery-strip');
+  const subject = viewer.querySelector('.pg-gallery-subject');
+  const scenes = {
+    '6899393':'Αίθουσα συναντήσεων',
+    '6964119':'Στο τραπέζι εργασίας',
+    '8297220':'Έλεγχος παραστατικών'
+  };
   let displayed = 0;
   let requested = 0;
   let requestNumber = 0;
   let touchStart = null;
 
+  const thumbnails = photographs.map(([file, caption], index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'pg-gallery-thumbnail';
+    button.setAttribute('aria-label', 'Φωτογραφία '+(index+1)+' · '+(scenes[file] || caption));
+    button.setAttribute('aria-pressed','false');
+    const thumb = document.createElement('img');
+    thumb.alt = '';
+    thumb.decoding = 'async';
+    thumb.addEventListener('error', () => {
+      if (!thumb.isConnected) return;
+      button.textContent = String(index+1);
+    });
+    button.append(thumb);
+    strip.append(button);
+    button.addEventListener('click', () => display(index));
+    return button;
+  });
+  function updateSelection(index) {
+    thumbnails.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+  }
   function display(index) {
     requested = (index + photographs.length) % photographs.length;
     const target = requested;
@@ -49,15 +81,20 @@
     const [file, caption] = photographs[target];
     const picture = new Image();
     picture.alt = caption;
+    stage.setAttribute('aria-busy','true');
     picture.onload = () => {
       if (revision !== requestNumber || !viewer.open) return;
+      stage.setAttribute('aria-busy','false');
       stage.replaceChildren(picture);
       displayed = target;
       count.textContent = (target+1) + ' / ' + photographs.length;
+      subject.textContent = scenes[file] || 'Φωτογραφία '+(target+1);
       note.textContent = caption;
+      updateSelection(target);
     };
     picture.onerror = () => {
       if (revision !== requestNumber || !viewer.open) return;
+      stage.setAttribute('aria-busy','false');
       requested = displayed;
       note.textContent = 'Η φωτογραφία δεν φορτώθηκε. Επιλέξτε άλλη εικόνα.';
     };
@@ -67,6 +104,15 @@
   open.addEventListener('click', () => {
     if (viewer.open) return;
     displayed = shownPhoto;
+    stage.replaceChildren();
+    subject.textContent = '';
+    note.textContent = '';
+    count.textContent = '';
+    updateSelection(-1);
+    thumbnails.forEach((button, i) => {
+      const thumb = button.querySelector('img');
+      if (thumb && !thumb.hasAttribute('src')) thumb.src = '/media/'+photographs[i][0]+'.webp';
+    });
     viewer.showModal();
     document.documentElement.classList.add('pg-gallery-active');
     display(shownPhoto);
@@ -84,7 +130,9 @@
   viewer.addEventListener('keydown', event => {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
-      display(requested + (event.key === 'ArrowRight' ? 1 : -1));
+      const index = (requested + (event.key === 'ArrowRight' ? 1 : -1) + photographs.length) % photographs.length;
+      if (strip.contains(document.activeElement)) thumbnails[index].focus();
+      display(index);
     }
   });
   stage.addEventListener('touchstart', e => {
