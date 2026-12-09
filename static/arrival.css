@@ -27,7 +27,8 @@
 .platforms img{display:block;width:auto;height:auto;max-width:75px;max-height:27px;object-fit:contain}
 .platforms li{gap:5px;white-space:nowrap}
 .platforms li span{font-family:inherit;font-size:13px;font-weight:650;line-height:1.2;letter-spacing:-.015em}
-.platforms .platform-mydata img{width:62px}
+/* Align the DATA capitals with the labels beside the handwritten descender. */
+.platforms .platform-mydata img{width:62px;transform:translateY(4px)}
 .platforms .platform-efka img{width:21px}
 .platforms .platform-ergani img{width:16px}
 @media(max-width:640px){.hero .platforms{align-self:stretch}.platforms ul{gap:10px 13px}}
