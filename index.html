@@ -105,19 +105,6 @@
   .sec-head h2{font-size:clamp(32px,4.4vw,52px);margin-top:12px;letter-spacing:-.025em}
   .sec-head p.sub{color:var(--muted);font-size:18px;margin-top:16px;max-width:58ch}
 
-  /* CLIENTS */
-  .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
-  .tab{padding:11px 22px;border-radius:44px;cursor:pointer;background:#fff;border:1.5px solid var(--line);color:var(--ink-2);font-family:var(--sans);font-size:15px;font-weight:800;transition:all .2s}
-  .tab.active{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:var(--sh-sm)}
-  .tab:hover:not(.active){border-color:var(--blue)}
-  .tab-body{background:#fff;border:1px solid var(--line-2);border-radius:26px;padding:46px;display:grid;grid-template-columns:1fr 1.05fr;gap:60px;box-shadow:var(--sh)}
-  .tb-intro h3{font-size:30px;margin-bottom:16px;line-height:1.12}
-  .tb-intro p{color:var(--muted);font-size:16.5px;margin-bottom:28px;max-width:34ch}
-  .tb-list{list-style:none}
-  .tb-list li{padding:15px 0;border-top:1px solid var(--line-2);display:flex;gap:14px;align-items:flex-start;font-size:16px;font-weight:700}
-  .tb-list li:first-child{border-top:none;padding-top:0}
-  .tb-list li .tick{color:#fff;background:var(--blue);width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;margin-top:2px;font-weight:900}
-
   /* SERVICES cards */
   .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   .svc{background:#fff;border:1px solid var(--line-2);border-radius:22px;padding:32px 30px;transition:all .22s}
@@ -336,12 +323,6 @@ nav.links a {font-weight:600}
 .sec + .sec {border-top:1px solid #ece9eb}
 .sec-head {margin-bottom:clamp(30px,4.3vw,60px)}
 .sec-head h2,.office h2 {font-weight:580;line-height:1.12;letter-spacing:-.047em}
-#pelates .tabs {border-bottom:1px solid #dedadd;gap:0;margin-bottom:27px}
-#pelates .tab {border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:#595157;box-shadow:none;font-weight:600;padding:12px clamp(12px,2.1vw,30px)}
-#pelates .tab.active {border-bottom-color:#703044;color:#703044}
-#pelates .tab:hover {color:#703044;background:#faf7f8}
-#tabBody {border-radius:0;border:1px solid #e7e3e5;box-shadow:none}
-.profile-copy {background:#fff}
 .work-split dt,.case-notes dt {font-weight:650}
 #ypiresies .svc h3:after {font-family:Arial,sans-serif;font-weight:400}
 #ypiresies .svc:hover h3 {color:#703044}
@@ -390,8 +371,6 @@ footer {border-top:1px solid #dedadd}
   .hero h1 {font-size:clamp(46px,10.8vw,66px);margin-block:10px 18px}
   .hero-photograph {inset:0 0 36px 0}
   .photo-stage .cabinet {box-shadow:1px 3px #ccc2c8,3px 5px #eee9ec,6px 11px 16px #30212828}
-  #pelates .tabs {display:grid;grid-template-columns:1fr 1fr}
-  #pelates .tab {padding:11px 6px;min-height:44px;text-align:left;font-size:14px}
   .announce .wrap {min-height:34px;height:auto}
 }
 @media print {#office .guide {border:0;box-shadow:none}}
@@ -405,7 +384,10 @@ footer {border-top:1px solid #dedadd}
 <link rel="icon" type="image/svg+xml" href="brand/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="brand/touch-icon.png">
 <meta name="theme-color" content="#703044">
-<link rel="stylesheet" href="/static/finder.css"><script defer src="/static/finder.js"></script><link rel="stylesheet" href="/static/gallery.css"><script defer src="/static/gallery.js"></script><link rel="stylesheet" href="/static/arrival.css"><link rel="stylesheet" href="/static/concierge.css"><script defer src="/static/concierge.js"></script><link rel="stylesheet" href="/static/meeting-shortcuts.css"><link rel="stylesheet" href="/static/hire-case.css"><script defer src="/static/hire-case.js"></script></head>
+<link rel="stylesheet" href="/static/finder.css"><script defer src="/static/finder.js"></script><link rel="stylesheet" href="/static/gallery.css"><script defer src="/static/gallery.js"></script><link rel="stylesheet" href="/static/arrival.css"><link rel="stylesheet" href="/static/concierge.css"><script defer src="/static/concierge.js"></script><link rel="stylesheet" href="/static/meeting-shortcuts.css"><link rel="stylesheet" href="/static/hire-case.css"><script defer src="/static/hire-case.js"></script><noscript><style>.service-concierge .concierge-form,.service-concierge #concierge-outcome{display:none!important}</style></noscript><style>.cta .cc-v a{display:inline-block;width:fit-content;color:inherit;font-weight:650;line-height:1.4;text-decoration:underline;text-underline-offset:.19em}
+.cta .cc-v a span{display:inline;font-size:inherit;color:inherit}
+.cta .cc-v a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style></head>
 <body id="top">
 
 <div class="announce">
@@ -456,9 +438,13 @@ footer {border-top:1px solid #dedadd}
   </div>
 </section>
 
-<section class="service-concierge" aria-labelledby="concierge-title">
+<section class="service-concierge" id="pelates" aria-labelledby="concierge-title">
   <div class="wrap concierge-layout">
-    <h2 id="concierge-title">Πώς μπορούμε να <em>βοηθήσουμε;</em></h2>
+    <div class="concierge-intro">
+      <h2 id="concierge-title">Πώς μπορούμε να <em>βοηθήσουμε;</em></h2>
+      <p id="concierge-outcome">Ξεχωρίζουμε τις εκκρεμότητες στα παραστατικά σας και σας ενημερώνουμε για τις υποβολές.</p>
+    </div>
+    <noscript><a class="concierge-secondary" href="/ypiresies/">Δείτε όλες τις υπηρεσίες</a></noscript>
     <form class="concierge-form" action="/ypiresies/">
       <div class="concierge-field">
         <label for="concierge-profile">Είμαι</label>
@@ -478,28 +464,18 @@ footer {border-top:1px solid #dedadd}
           <option value="/allagi-logisti/">Αλλαγή λογιστή</option>
         </select>
       </div>
-      <button type="submit">Συνέχεια <span aria-hidden="true">→</span></button>
+      <div class="concierge-actions">
+        <a class="concierge-primary" href="/ypiresies/vivlia-fpa/"><span>Δείτε πώς οργανώνουμε τα βιβλία σας</span><span aria-hidden="true">→</span></a>
+        <a class="concierge-secondary" href="/odigos/?thema=0#list-result">Η λίστα για την πρώτη συνάντηση</a>
+      </div>
       <span role="status" class="concierge-status"></span>
     </form>
   </div>
 </section>
 
-<section class="sec sec-soft reveal" id="pelates">
-  <div class="wrap">
-    <div class="sec-head"><span class="sec-num">01</span><span class="eyebrow">Με ποιους δουλεύουμε</span><h2>Τι χρειάζεστε από το γραφείο;</h2></div>
-    <div class="tabs" id="tabs">
-      <button class="tab active" data-i="0">Ελεύθερος επαγγελματίας</button>
-      <button class="tab" data-i="1">Εταιρεία</button>
-      <button class="tab" data-i="2">Ιδιώτης</button>
-      <button class="tab" data-i="3">Νέα επιχείρηση</button>
-    </div>
-    <div class="tab-body" id="tabBody"></div>
-  </div>
-</section>
-
 <section class="sec reveal" id="ypiresies">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">02</span><span class="eyebrow">Υπηρεσίες</span><h2>Οι υπηρεσίες του γραφείου</h2></div>
+    <div class="sec-head"><span class="sec-num">01</span><span class="eyebrow">Υπηρεσίες</span><h2>Οι υπηρεσίες του γραφείου</h2></div>
     <div class="svc-grid">
       <a class="svc" href="/ypiresies/vivlia-fpa/"><div class="ic">01</div><h3>Βιβλία &amp; ΦΠΑ</h3><p>Απλογραφικά ή διπλογραφικά βιβλία, myDATA και κάθε δήλωση ΦΠΑ, ενημερωμένα μήνα με μήνα.</p></a>
       <a class="svc" href="/ypiresies/forologikes-diloseis/"><div class="ic">02</div><h3>Φορολογικές δηλώσεις</h3><p>Ε1, Ε2 και Ε3 για ιδιώτες και ελεύθερους επαγγελματίες, με όλες τις εκπτώσεις και έγκαιρη υποβολή.</p></a>
@@ -517,7 +493,7 @@ footer {border-top:1px solid #dedadd}
 
 <section class="sec sec-soft reveal" id="diadikasia">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">03</span><span class="eyebrow">Πώς δουλεύουμε</span><h2>Από το πρώτο τηλέφωνο<br>σε μια ήσυχη χρονιά.</h2></div>
+    <div class="sec-head"><span class="sec-num">02</span><span class="eyebrow">Πώς δουλεύουμε</span><h2>Από το πρώτο τηλέφωνο<br>σε μια ήσυχη χρονιά.</h2></div>
     <div class="steps">
       <div class="step"><div class="node"></div><div class="step-sheet"><div class="snum">01</div><div class="swhen">30 λεπτά</div><h3>Δωρεάν πρώτη συνάντηση</h3><p>Μισή ώρα στο γραφείο ή online. Φέρτε την τελευταία σας δήλωση και πείτε μας με τι ασχολείστε.</p></div></div>
       <div class="step"><div class="node"></div><div class="step-sheet"><div class="snum">02</div><div class="swhen">1 εβδομάδα</div><h3>Μαζεύουμε τα χαρτιά</h3><p>Με τη δική σας εξουσιοδότηση αντλούμε ό,τι χρειάζεται από το TAXISnet και το myDATA. Τα υπόλοιπα μας τα δίνετε μία φορά.</p></div></div>
@@ -590,7 +566,7 @@ footer {border-top:1px solid #dedadd}
 
 <section class="sec sec-soft reveal" id="prothesmies">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-num">04</span><span class="eyebrow">Έρχονται</span><h2>Ημερολόγιο υποχρεώσεων</h2><p class="sub">Δείγμα ημερολογίου με ενδεικτικές ημερομηνίες. Επιλέξτε προφίλ για να δείτε τις σχετικές υποχρεώσεις.</p></div>
+    <div class="sec-head"><span class="sec-num">03</span><span class="eyebrow">Έρχονται</span><h2>Ημερολόγιο υποχρεώσεων</h2><p class="sub">Δείγμα ημερολογίου με ενδεικτικές ημερομηνίες. Επιλέξτε προφίλ για να δείτε τις σχετικές υποχρεώσεις.</p></div>
     <div class="dl-filter" id="dlFilter">
       <button class="fbtn active" data-f="all">Όλες</button>
       <button class="fbtn" data-f="freelancer">Ελεύθερος επαγγελματίας</button>
@@ -611,8 +587,8 @@ footer {border-top:1px solid #dedadd}
         
       </div>
       <div class="cta-contact">
-        <div class="cc-item"><div class="cc-k">Τηλέφωνο</div><div class="cc-v"><b>Προς συμπλήρωση</b><span>Δευτέρα–Παρασκευή, 09:00–17:00</span></div></div>
-        <div class="cc-item"><div class="cc-k">Email</div><div class="cc-v"><b>Email υπό καταχώριση</b><span>Απαντάμε αυθημερόν</span></div></div>
+        <div class="cc-item"><div class="cc-k">Επικοινωνία</div><div class="cc-v"><a href="/epikoinonia/#callback-request">Ζητήστε να σας καλέσουμε <span aria-hidden="true">→</span></a><span>Δοκιμαστική φόρμα</span></div></div>
+        <div class="cc-item"><div class="cc-k">Προετοιμασία</div><div class="cc-v"><a href="/odigos/">Τι να έχετε μαζί σας <span aria-hidden="true">→</span></a></div></div>
         <div class="cc-item"><div class="cc-k">Γραφείο</div><div class="cc-v"><b>Αθήνα</b><span>Με ραντεβού ή online</span></div></div>
       </div>
     </div>
@@ -627,7 +603,7 @@ footer {border-top:1px solid #dedadd}
     </div>
     <div class="foot-right">
       <div class="foot-col"><h4>Σελίδες</h4><a href="/odigos/">Οδηγός συνάντησης</a><a href="/allagi-logisti/">Αλλαγή λογιστή</a><a href="/ergaleia/">Εργαλεία</a><a href="/ypiresies/">Υπηρεσίες</a><a href="/grafeio/">Διαδικασία</a><a href="/prothesmies/">Προθεσμίες</a></div>
-      <div class="foot-col"><h4>Επικοινωνία</h4><a href="/epikoinonia/">Email υπό καταχώριση</a><a href="/epikoinonia/">Αθήνα</a></div>
+      <div class="foot-col"><h4>Επικοινωνία</h4><a href="/epikoinonia/">Στοιχεία γραφείου</a><a href="/epikoinonia/#callback-request">Να σας καλέσουμε;</a></div>
     </div>
   </div>
   <div class="wrap foot-bottom">© <span id="yr"></span> Λογιστικό Γραφείο Παναγιώτης Γεωργίτσος · Αθήνα</div>
@@ -644,56 +620,6 @@ const mo3=["Ιαν","Φεβ","Μαρ","Απρ","Μάι","Ιουν","Ιουλ","�
 document.getElementById('todayDate').textContent=wd[now.getDay()]+" "+now.getDate()+" "+mo3[now.getMonth()];
 document.getElementById('yr').textContent=now.getFullYear();
 
-const clients = [
-  {
-    h: 'Ελεύθεροι επαγγελματίες',
-    p: 'Η συνεργασία για τα βιβλία και τα παραστατικά σας.',
-    give: 'Συγκεντρώνετε τα παραστατικά σας και σημειώνετε τις συναλλαγές που θέλετε να συζητήσουμε.',
-    do: 'Ελέγχουμε τα στοιχεία, συζητάμε τυχόν διαφορές και ετοιμάζουμε τις συμφωνημένες δηλώσεις.',
-    get: 'Αντίγραφα των δηλώσεων που υποβλήθηκαν και σύνοψη με όσα χρειάζονται τη δική σας προσοχή.'
-  },
-  {
-    h: 'Εταιρείες',
-    p: 'Πώς οργανώνεται ένας μήνας μισθοδοσίας για μια επιχείρηση με προσωπικό.',
-    give: 'Μας ενημερώνετε για προσλήψεις, άδειες, απουσίες και αλλαγές στις αποδοχές ή στο ωράριο.',
-    do: 'Ελέγχουμε μαζί σας τις μεταβολές και υπολογίζουμε τη μισθοδοσία για τη συμφωνημένη περίοδο.',
-    get: 'Εκκαθαριστικά αποδοχών και συγκεντρωτική κατάσταση μισθοδοσίας για τον μήνα.'
-  },
-  {
-    h: 'Ιδιώτες',
-    p: 'Η προετοιμασία της προσωπικής φορολογικής σας δήλωσης.',
-    give: 'Σημειώνετε τι άλλαξε στην εργασία, στην οικογένεια ή στην κατοικία σας και συγκεντρώνετε τις σχετικές βεβαιώσεις.',
-    do: 'Εξετάζουμε τα διαθέσιμα στοιχεία και συζητάμε μαζί σας ό,τι χρειάζεται διευκρίνιση πριν από την υποβολή.',
-    get: 'Αντίγραφο της δήλωσης και ενημέρωση για το αποτέλεσμα της εκκαθάρισης.'
-  },
-  {
-    h: 'Νέες επιχειρήσεις',
-    p: 'Η πρώτη συζήτηση για τη δραστηριότητα που σχεδιάζετε.',
-    give: 'Περιγράφετε τι θα προσφέρετε, σε ποιους θα απευθύνεστε και πότε υπολογίζετε να ξεκινήσετε.',
-    do: 'Εξετάζουμε τη δραστηριότητα, την έδρα και τις επιλογές οργάνωσης με βάση το δικό σας πλάνο.',
-    get: 'Λίστα προετοιμασίας για την έναρξη, με τα στοιχεία που λείπουν και το επόμενο βήμα.'
-  }
-];
-const tabBody=document.getElementById('tabBody');
-const profilePhotos = [
-  ['8297220', 'Υπολογισμός εξόδων δίπλα σε παραστατικά'],
-  ['7681088', 'Συζήτηση πάνω σε οικονομική αναφορά'],
-  ['8296970', 'Έλεγχος εγγράφων και προσωπικών σημειώσεων'],
-  ['6964119', 'Προετοιμασία για την πρώτη συνεργασία']
-];
-function renderTab(i) {
-  const client = clients[i];
-  const [photo, description] = profilePhotos[i];
-  tabBody.innerHTML = '<div class="profile-photo"><img loading="lazy" decoding="async" src="media/'+photo+'.webp" alt="'+description+'"></div>'+
-    '<div class="profile-copy"><div class="tb-intro"><h3>'+client.h+'</h3><p>'+client.p+'</p></div>'+
-    '<dl class="work-split"><div><dt>Εσείς</dt><dd>'+client.give+'</dd></div>'+
-    '<div><dt>Το γραφείο</dt><dd>'+client.do+'</dd></div>'+
-    '<div><dt>Τι παραλαμβάνετε</dt><dd>'+client.get+'</dd></div></dl>'+
-    '<a href="/epikoinonia/" class="link-arrow">Κλείστε συνάντηση →</a></div>';
-  document.querySelectorAll('.tab').forEach((button, n) => button.setAttribute('aria-pressed',String(n===i)));
-}
-document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');renderTab(+t.dataset.i);}));
-renderTab(0);
 
 const today=new Date();today.setHours(0,0,0,0);const Y=today.getFullYear();
 const daysUntil=d=>Math.ceil((d-today)/86400000);
@@ -870,17 +796,19 @@ function openFile(button) {
   if (reducedMotion.matches || !dialog.animate) return;
   const start = button.getBoundingClientRect();
   const end = dialog.getBoundingClientRect();
-  const x = Math.max(-110, Math.min(110, start.x + start.width / 2 - end.x - end.width / 2));
-  const y = Math.max(-85, Math.min(85, start.y + start.height / 2 - end.y - end.height / 2));
-  const frames = {duration:530, fill:'both', easing:'cubic-bezier(.23,.83,.25,1)'};
+  const x = start.left + start.width / 2 - end.left - end.width / 2;
+  const y = start.top + start.height / 2 - end.top - end.height / 2;
+  const fromFolder = 'translate('+x+'px,'+y+'px) scale('+start.width/end.width+','+start.height/end.height+')';
+  const frames = {duration:560, fill:'both', easing:'cubic-bezier(.22,.74,.24,1)'};
   fileMotion = [
     dialog.animate([
-      {transform:'translate('+x+'px,'+y+'px) scale(.82) rotate(-2deg)', opacity:.2},
-      {transform:'none', opacity:1}
+      {transform:fromFolder, borderRadius:'12px'},
+      {transform:'none', borderRadius:getComputedStyle(dialog).borderRadius}
     ], frames),
     cover.animate([
       {transform:'perspective(950px) rotateY(0deg)', opacity:1},
-      {transform:'perspective(950px) rotateY(-54deg)', opacity:1, offset:.55},
+      {transform:'perspective(950px) rotateY(-5deg)', opacity:1, offset:.30},
+      {transform:'perspective(950px) rotateY(-56deg)', opacity:1, offset:.64},
       {transform:'perspective(950px) rotateY(-102deg)', opacity:0}
     ], frames),
     sheet.animate([
