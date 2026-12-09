@@ -18,3 +18,16 @@
 @media(max-width:1099px){.hero{border-bottom:1px solid #ded6db}}
 @media print{.hero{display:none}}
 .folder .open-arrow{display:inline-flex;color:#703044;align-items:center;justify-content:center}
+
+/* Service marks sit on white with independent optical sizes and their own colours. */
+.hero .platforms{display:block}
+.hero .platforms .tl{display:block;margin-bottom:10px}
+.platforms ul{display:flex;align-items:center;flex-wrap:wrap;gap:10px clamp(10px,1.1vw,20px);margin:0;padding:0;list-style:none}
+.platforms li{display:flex;align-items:center;justify-content:flex-start;min-height:27px;max-width:100%;color:#494147}
+.platforms img{display:block;width:auto;height:auto;max-width:75px;max-height:27px;object-fit:contain}
+.platforms li{gap:5px;white-space:nowrap}
+.platforms li span{font-family:inherit;font-size:13px;font-weight:650;line-height:1.2;letter-spacing:-.015em}
+.platforms .platform-mydata img{width:62px}
+.platforms .platform-efka img{width:21px}
+.platforms .platform-ergani img{width:16px}
+@media(max-width:640px){.hero .platforms{align-self:stretch}.platforms ul{gap:10px 13px}}
