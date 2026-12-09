@@ -1,0 +1,69 @@
+.prep-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 44px;
+  margin-top: .55rem;
+  color: #703044;
+  font-size: .96rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+  text-decoration-thickness: 1px;
+}
+.prep-shortcut span {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.7rem;
+  block-size: 1.7rem;
+  border: 1px solid #d4c2c8;
+  border-radius: 50%;
+  line-height: 1;
+}
+.prep-shortcut:hover span,
+.prep-shortcut:focus-visible span { background: #f5edf0; }
+.prep-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.3rem;
+}
+.prep-edit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .9rem;
+  font-weight: 600;
+  color: #703044;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.guide #list-result:focus-visible {
+  outline: 2px solid #803f56;
+  outline-offset: 5px;
+}
+#office .guide :is(#list-result, #topic) { scroll-margin-top: 110px; }
+.meeting-guide-page #topic { scroll-margin-top: 24px; }
+.meeting-guide-page #list-result { scroll-margin-top: 10px; }
+.meeting-guide-page #list-title { margin: 1.05em 0 .55em; }
+.meeting-guide-page #prep-list { padding: 0; list-style: none; margin: 0 0 1.3rem; }
+.meeting-guide-page #prep-list li {
+  padding: .62rem 0 .62rem 1.65rem;
+  position: relative;
+  margin: 0;
+  border-bottom: 1px solid #eae3e6;
+}
+.meeting-guide-page #prep-list li::before {
+  content: "";
+  position: absolute;
+  top: 1.05rem;
+  left: .12rem;
+  width: .6rem;
+  height: .6rem;
+  border: 1px solid #957480;
+  border-radius: 2px;
+}
+@media print {
+  .prep-shortcut, .prep-edit { display: none !important; }
+  .meeting-guide-page .ihero p { display: none; }
+}
