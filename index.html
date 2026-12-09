@@ -387,7 +387,7 @@ footer {border-top:1px solid #dedadd}
 <link rel="stylesheet" href="/static/finder.css"><script defer src="/static/finder.js"></script><link rel="stylesheet" href="/static/gallery.css"><script defer src="/static/gallery.js"></script><link rel="stylesheet" href="/static/arrival.css"><link rel="stylesheet" href="/static/concierge.css"><script defer src="/static/concierge.js"></script><link rel="stylesheet" href="/static/meeting-shortcuts.css"><link rel="stylesheet" href="/static/hire-case.css"><script defer src="/static/hire-case.js"></script><noscript><style>.service-concierge .concierge-form,.service-concierge #concierge-outcome{display:none!important}</style></noscript><style>.cta .cc-v a{display:inline-block;width:fit-content;color:inherit;font-weight:650;line-height:1.4;text-decoration:underline;text-underline-offset:.19em}
 .cta .cc-v a span{display:inline;font-size:inherit;color:inherit}
 .cta .cc-v a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-</style></head>
+</style><link rel="stylesheet" href="/static/site-footer.css"></head>
 <body id="top">
 
 <div class="announce">
@@ -595,18 +595,16 @@ footer {border-top:1px solid #dedadd}
   </div>
 </section>
 
-<footer>
-  <div class="wrap foot-inner">
-    <div>
-      <a class="identity-link" href="#top" aria-label="Αρχική · Παναγιώτης Γεωργίτσος"><img class="identity-lockup" src="brand/wordmark.svg" alt="Παναγιώτης Γεωργίτσος · Λογιστικό γραφείο"></a>
-      <p class="foot-note">Βιβλία, ΦΠΑ, μισθοδοσία και φορολογικές δηλώσεις, στην ώρα τους — για ελεύθερους επαγγελματίες, επιχειρήσεις και οικογένειες της Αθήνας.</p>
+<footer class="office-footer" id="site-footer">
+  <div class="of-wrap">
+    <div class="of-main">
+      <div class="of-brand"><a class="of-identity" href="/" aria-label="Παναγιώτης Γεωργίτσος · Αρχική"><img src="/brand/wordmark.svg" width="245" height="38" alt="Παναγιώτης Γεωργίτσος · Λογιστικό γραφείο"></a><p class="of-locality">Αθήνα · Στο γραφείο ή online</p></div>
+      <nav class="of-group " aria-labelledby="of-office"><span class="of-label" id="of-office">Το γραφείο</span><ul><li><a href="/grafeio/">Γνωρίστε μας</a></li><li><a href="/ypiresies/">Υπηρεσίες</a></li><li><a href="/allagi-logisti/">Αλλαγή λογιστή</a></li></ul></nav>
+      <nav class="of-group " aria-labelledby="of-client"><span class="of-label" id="of-client">Για τον πελάτη</span><ul><li><a href="/odigos/">Οδηγός πρώτης συνάντησης</a></li><li><a href="/ergaleia/">Εργαλεία</a></li><li><a href="/prothesmies/">Προθεσμίες</a></li></ul></nav>
+      <nav class="of-group of-contact" aria-labelledby="of-contact"><span class="of-label" id="of-contact">Επικοινωνία</span><ul><li><a href="/epikoinonia/#stoicheia">Στοιχεία γραφείου</a></li><li><a href="/epikoinonia/#callback-request">Αίτημα κλήσης</a></li></ul></nav>
     </div>
-    <div class="foot-right">
-      <div class="foot-col"><h4>Σελίδες</h4><a href="/odigos/">Οδηγός συνάντησης</a><a href="/allagi-logisti/">Αλλαγή λογιστή</a><a href="/ergaleia/">Εργαλεία</a><a href="/ypiresies/">Υπηρεσίες</a><a href="/grafeio/">Διαδικασία</a><a href="/prothesmies/">Προθεσμίες</a></div>
-      <div class="foot-col"><h4>Επικοινωνία</h4><a href="/epikoinonia/">Στοιχεία γραφείου</a><a href="/epikoinonia/#callback-request">Να σας καλέσουμε;</a></div>
-    </div>
+    <div class="of-base"><small>© Παναγιώτης Γεωργίτσος</small><a class="of-back" href="#top">Στην κορυφή<span aria-hidden="true">↑</span></a></div>
   </div>
-  <div class="wrap foot-bottom">© <span id="yr"></span> Λογιστικό Γραφείο Παναγιώτης Γεωργίτσος · Αθήνα</div>
 </footer>
 
 <script>
@@ -618,7 +616,6 @@ const now=new Date();
 const wd=["Κυρ","Δευ","Τρ","Τετ","Πεμ","Παρ","Σαβ"];
 const mo3=["Ιαν","Φεβ","Μαρ","Απρ","Μάι","Ιουν","Ιουλ","Αυγ","Σεπ","Οκτ","Νοε","Δεκ"];
 document.getElementById('todayDate').textContent=wd[now.getDay()]+" "+now.getDate()+" "+mo3[now.getMonth()];
-document.getElementById('yr').textContent=now.getFullYear();
 
 
 const today=new Date();today.setHours(0,0,0,0);const Y=today.getFullYear();
