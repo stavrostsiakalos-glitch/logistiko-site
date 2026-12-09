@@ -227,9 +227,65 @@
 @media(max-width:640px){.hero{padding:28px 0 42px}.hero-grid{gap:25px}.stage.photo-stage{height:clamp(310px,86vw,390px)}.hero-photograph{inset:0 12px 48px 0;border-radius:3px 14px 3px 3px}.photo-stage .device{width:195px;max-width:56%}.photo-stage .cab-head{font-size:8px}.photo-stage .folder{padding:5px 8px;grid-template-columns:17px 1fr 14px;min-height:44px}.photo-stage .folder strong{font-size:16px}.photo-controls{bottom:auto;top:10px;left:10px}.photo-controls button{min-height:44px}.photo-stage .folder-index{font-size:9px}#tabBody{grid-template-columns:1fr}.profile-photo{min-height:0;aspect-ratio:2.15}.profile-photo img{object-position:50% 44%}.profile-copy{padding:22px}.hero .trust{margin-top:21px;padding-top:15px}}
 @media(prefers-reduced-motion:reduce){.photo-frames img,.profile-photo img{animation:none!important}}
 @media(max-width:640px){.hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}.hero-grid>div:first-child{display:contents}.hero-grid .eyebrow{order:0}.hero-grid h1{order:1;margin:12px 0 18px}.hero-grid .photo-stage{order:2}.hero-grid p.lead{order:3;margin-top:20px}.hero-grid .hero-cta{order:4;margin-top:20px;gap:16px}.hero-grid .trust{order:5}}
+
+/* A hinged cover opens above the service sheet; focus stays inside the native dialog. */
+#file-dialog {--file-tone:#793c50; background:#e9ddd3; border:1px solid #cbb7aa;
+  border-top:5px solid var(--file-tone); padding:7px; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain;
+  width:min(490px,94vw); box-shadow:0 24px 75px #2a17234d; isolation:isolate}
+#file-dialog[open] {animation:none}
+#file-dialog[data-service="1"] {--file-tone:#8a5c4e}
+#file-dialog[data-service="2"] {--file-tone:#50424c}
+#file-dialog[data-service="3"] {--file-tone:#766052}
+#file-dialog::backdrop {background:#2d202755;backdrop-filter:blur(3px)}
+#file-dialog[data-closing]::backdrop {background:#2d202700;backdrop-filter:blur(0px);transition:background .3s,backdrop-filter .3s}
+#file-dialog .file-pages {position:relative}
+.file-sheet {background:#fffcf7;border:1px solid #d6c8be;color:#32282c;border-radius:3px 7px 3px 3px;padding:clamp(18px,4vw,30px)}
+#file-dialog .file-cover {position:absolute;inset:0;pointer-events:none;opacity:0;transform-origin:left center;
+  border-radius:3px 9px 4px 4px;color:#fff4e4;background:linear-gradient(92deg,#32212a66 0 2%,transparent 4% 7%,#ffffff21 8%,transparent 10%),var(--file-tone);
+  box-shadow:inset -2px -2px #ffffff40;display:flex;align-items:flex-end;padding:24px 30px;backface-visibility:hidden}
+.file-cover span {font:600 clamp(25px,6vw,41px)/1.2 var(--display)}
+#file-dialog #close-file {position:absolute;z-index:3;right:12px;top:10px;width:44px;height:44px;color:var(--file-tone);background:#fffaf2;border-radius:50%;line-height:1}
+#file-dialog #file-index {display:block;margin-right:40px;color:var(--file-tone)}
+#file-dialog #file-title {margin:12px 0 5px;font-size:clamp(31px,7vw,45px)}
+#file-dialog #file-sub {font-size:clamp(17px,4vw,22px)}
+#file-dialog #file-description {margin:13px 0 18px}
+.file-insert {border-block:1px solid #d8cac2;padding:13px 0;margin-bottom:18px}
+.file-insert h4 {font:650 16px/1.4 var(--display)}
+.file-insert ul {margin:8px 0 0;padding-left:1.1em}
+.file-insert li {font-size:14px;line-height:1.45;margin:5px 0}
+.file-insert li::marker {color:var(--file-tone)}
+.folder {transition:translate .18s ease,box-shadow .18s ease}
+@media(hover:hover){.folder:hover{translate:-3px -2px}}
+.folder[aria-expanded="true"]{translate:-4px -3px;box-shadow:0 7px 13px #35232b55}
+@media(max-width:640px){#file-dialog{width:100%;padding:6px 6px max(6px,env(safe-area-inset-bottom));max-height:90dvh}.file-sheet{padding:18px}.file-sheet #prepare{white-space:normal;line-height:1.32}}
+@media(prefers-reduced-motion:reduce){.folder,.folder:hover,.folder[aria-expanded="true"]{transition:none;translate:none}#file-dialog[data-closing]::backdrop{transition:none}}
+
+:root{--ink:#282329;--blue:#703044;--wine:#703044;--bg:#faf7f2}
+.identity-link{display:inline-flex;align-items:center;flex-shrink:0}
+.identity-link:focus-visible,.menu-toggle:focus-visible{outline:2px solid var(--wine);outline-offset:5px}
+.identity-lockup{display:block;width:clamp(205px,20vw,246px);height:auto}
+header.nav{background:#faf7f2f5;border-bottom:1px solid #d8ccc6}
+.foot-inner .identity-lockup{width:min(270px,100%)}
+.file-brand{display:inline-flex;align-items:center;gap:7px}
+.file-brand img{display:block;width:16px;height:16px}
+.cta::after{content:"";width:43%;height:110%;bottom:-28%;right:-9%;background:#fff;opacity:.055;mask:url("brand/mark.svg") center / contain no-repeat}
+.guide-letterhead{display:none}
+@media (max-width:1140px){
+  header.nav .nav-inner{position:relative}
+  header.nav .links{display:none;position:absolute;inset:100% 0 auto;align-items:stretch;gap:0;background:var(--bg);padding:10px 24px 16px;border-bottom:1px solid var(--paper-edge);box-shadow:0 14px 24px #33252a16;flex-direction:column}
+  header.nav .links.open{display:flex}
+  header.nav .links a{padding:11px 0}
+  header.nav .menu-toggle{display:inline-grid;place-items:center;min-width:44px;min-height:44px;padding:0}
+  .nav-inner>.btn{margin-left:auto}
+}
+@media (max-width:640px){.identity-lockup{width:clamp(175px,55vw,224px)}}
+@media print{.guide-letterhead{display:block;width:70mm;height:auto;margin:0 0 14mm}.guide-letterhead ~ .eyebrow{display:block;color:#703044}#office h2{margin:3mm 0}.guide #list-result{border-color:#703044}.guide #prep-list li{break-inside:avoid}}
 </style>
+<link rel="icon" type="image/svg+xml" href="brand/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="brand/touch-icon.png">
+<meta name="theme-color" content="#703044">
 </head>
-<body>
+<body id="top">
 
 <div class="announce">
   <div class="wrap">
@@ -240,11 +296,8 @@
 
 <header class="nav">
   <div class="wrap nav-inner">
-    <div class="brand">
-      <div class="mark">ΠΓ</div>
-      <div class="brand-txt"><b>Λογιστικό Γραφείο</b><span>Παναγιώτης Γεωργίτσος · Αθήνα</span></div>
-    </div>
-    <nav class="links">
+    <a class="identity-link" href="#top" aria-label="Αρχική · Παναγιώτης Γεωργίτσος"><img class="identity-lockup" src="brand/wordmark.svg" alt="Παναγιώτης Γεωργίτσος · Λογιστικό γραφείο"></a>
+    <nav class="links" id="primary-navigation" aria-label="Κύρια πλοήγηση">
       <a href="#pelates">Με ποιους</a>
       <a href="#ypiresies">Υπηρεσίες</a>
       <a href="#diadikasia">Διαδικασία</a>
@@ -252,7 +305,7 @@
       <a href="#epikoinonia">Επικοινωνία</a>
     </nav>
     <a href="#epikoinonia" class="btn btn-primary">Κλείστε ραντεβού</a>
-    <button aria-label="Μενού πλοήγησης" class="menu-toggle" onclick="var l=document.querySelector('.links');l.style.display=getComputedStyle(l).display==='flex'?'none':'flex'">☰</button>
+    <button type="button" aria-label="Μενού πλοήγησης" aria-controls="primary-navigation" aria-expanded="false" class="menu-toggle"><span aria-hidden="true">☰</span></button>
   </div>
 </header>
 
@@ -284,7 +337,7 @@
           </div>
         </div>
         <div class="device" id="device">
-          <div class="cabinet"><div class="cab-head"><span>ΠΓ / ΑΡΧΕΙΟ ΓΡΑΦΕΙΟΥ</span><span>01—04</span></div><div class="folders"><button type="button" aria-haspopup="dialog" data-folder="0" class="folder" style="--i:0"><span class="folder-index">01</span><strong>ΦΠΑ</strong><small>Βιβλία & δηλώσεις</small><span class="open-arrow">↗</span></button><button type="button" aria-haspopup="dialog" data-folder="1" class="folder" style="--i:1"><span class="folder-index">02</span><strong>ΕΦΚΑ</strong><small>Ασφαλιστικές εισφορές</small><span class="open-arrow">↗</span></button><button type="button" aria-haspopup="dialog" data-folder="2" class="folder" style="--i:2"><span class="folder-index">03</span><strong>Μισθοδοσία</strong><small>Προσωπικό & αποδοχές</small><span class="open-arrow">↗</span></button><button type="button" aria-haspopup="dialog" data-folder="3" class="folder" style="--i:3"><span class="folder-index">04</span><strong>Ε1</strong><small>Φορολογική δήλωση</small><span class="open-arrow">↗</span></button></div></div>
+          <div class="cabinet"><div class="cab-head"><span class="file-brand"><img src="brand/mark.svg" alt="">ΑΡΧΕΙΟ ΓΡΑΦΕΙΟΥ</span><span>01—04</span></div><div class="folders"><button type="button" aria-haspopup="dialog" data-folder="0" class="folder" style="--i:0"><span class="folder-index">01</span><strong>ΦΠΑ</strong><small>Βιβλία & δηλώσεις</small><span class="open-arrow">↗</span></button><button type="button" aria-haspopup="dialog" data-folder="1" class="folder" style="--i:1"><span class="folder-index">02</span><strong>ΕΦΚΑ</strong><small>Ασφαλιστικές εισφορές</small><span class="open-arrow">↗</span></button><button type="button" aria-haspopup="dialog" data-folder="2" class="folder" style="--i:2"><span class="folder-index">03</span><strong>Μισθοδοσία</strong><small>Προσωπικό & αποδοχές</small><span class="open-arrow">↗</span></button><button type="button" aria-haspopup="dialog" data-folder="3" class="folder" style="--i:3"><span class="folder-index">04</span><strong>Ε1</strong><small>Φορολογική δήλωση</small><span class="open-arrow">↗</span></button></div></div>
         </div>
       </div>
     </div>
@@ -331,7 +384,7 @@
   </div>
 </section>
 
-<section id="worksheet" class="sec"><div class="wrap office"><div><span class="eyebrow">Εργαλεία γραφείου</span><h2>Υπολογισμός ΦΠΑ</h2><p>Συμπληρώστε το ποσό και τον συντελεστή του παραστατικού σας.</p></div><div class="browser"><div class="sheet-head"><span>ΠΓ / ΛΟΓΙΣΤΙΚΟ ΓΡΑΦΕΙΟ</span><span>Φ.01</span></div><div class="b-body"><h2>Φύλλο υπολογισμού</h2><p><label>Υπολογισμός <select id="direction"><option value="add">Από καθαρή σε τελική αξία</option><option value="extract">Από τελική σε καθαρή αξία</option></select></label></p><div class="inputs"><label><span id="amount-label">Καθαρή αξία (€)</span><input id="net" type="number" min="0" step=".01" value="100"></label><label>Συντελεστής (%)<input id="rate" type="number" min="0" max="100" step=".01" value="24"></label></div><div class="mini-row">Ποσό ΦΠΑ <b id="tax"></b></div><div class="sum"><span id="result-label">Τελικό ποσό</span><output id="gross" aria-live="polite"></output></div></div></div></div></section><section class="sec" id="office"><div class="wrap office"><div><span class="eyebrow">Πρώτη συνάντηση</span><h2>Τι να ετοιμάσω;</h2><p>Διαλέξτε θέμα για να φτιάξετε τη δική σας λίστα προετοιμασίας.</p></div><div class="guide"><label>Θέμα συνάντησης<select id="topic"><option value="0">ΦΠΑ</option><option value="1">ΕΦΚΑ</option><option value="2">Μισθοδοσία</option><option value="3">Ε1</option><option value="4">Έναρξη επιχείρησης</option><option value="5">Αλλαγή λογιστή</option></select></label><label>Έχετε ήδη σχετικά έγγραφα;<select id="papers"><option value="yes">Ναι, έχω κάποια έγγραφα</option><option value="no">Όχι ακόμη</option></select></label><label>Πώς θα γίνει η συνάντηση;<select id="place"><option value="office">Στο γραφείο</option><option value="online">Online</option></select></label><div id="list-result" aria-live="polite"><h3 id="list-title"></h3><ul id="prep-list"></ul></div><button type="button" class="btn btn-primary" id="print-list">Εκτύπωση λίστας</button></div></div></section>
+<section id="worksheet" class="sec"><div class="wrap office"><div><span class="eyebrow">Εργαλεία γραφείου</span><h2>Υπολογισμός ΦΠΑ</h2><p>Συμπληρώστε το ποσό και τον συντελεστή του παραστατικού σας.</p></div><div class="browser"><div class="sheet-head"><span>ΠΓ / ΛΟΓΙΣΤΙΚΟ ΓΡΑΦΕΙΟ</span><span>Φ.01</span></div><div class="b-body"><h2>Φύλλο υπολογισμού</h2><p><label>Υπολογισμός <select id="direction"><option value="add">Από καθαρή σε τελική αξία</option><option value="extract">Από τελική σε καθαρή αξία</option></select></label></p><div class="inputs"><label><span id="amount-label">Καθαρή αξία (€)</span><input id="net" type="number" min="0" step=".01" value="100"></label><label>Συντελεστής (%)<input id="rate" type="number" min="0" max="100" step=".01" value="24"></label></div><div class="mini-row">Ποσό ΦΠΑ <b id="tax"></b></div><div class="sum"><span id="result-label">Τελικό ποσό</span><output id="gross" aria-live="polite"></output></div></div></div></div></section><section class="sec" id="office"><div class="wrap office"><div><img class="guide-letterhead" src="brand/wordmark.svg" alt="Παναγιώτης Γεωργίτσος · Λογιστικό γραφείο"><span class="eyebrow">Πρώτη συνάντηση</span><h2>Τι να ετοιμάσω;</h2><p>Διαλέξτε θέμα για να φτιάξετε τη δική σας λίστα προετοιμασίας.</p></div><div class="guide"><label>Θέμα συνάντησης<select id="topic"><option value="0">ΦΠΑ</option><option value="1">ΕΦΚΑ</option><option value="2">Μισθοδοσία</option><option value="3">Ε1</option><option value="4">Έναρξη επιχείρησης</option><option value="5">Αλλαγή λογιστή</option></select></label><label>Έχετε ήδη σχετικά έγγραφα;<select id="papers"><option value="yes">Ναι, έχω κάποια έγγραφα</option><option value="no">Όχι ακόμη</option></select></label><label>Πώς θα γίνει η συνάντηση;<select id="place"><option value="office">Στο γραφείο</option><option value="online">Online</option></select></label><div id="list-result" aria-live="polite"><h3 id="list-title"></h3><ul id="prep-list"></ul></div><button type="button" class="btn btn-primary" id="print-list">Εκτύπωση λίστας</button></div></div></section>
 
 <section class="sec sec-soft reveal" id="prothesmies">
   <div class="wrap">
@@ -367,7 +420,7 @@
 <footer>
   <div class="wrap foot-inner">
     <div>
-      <div class="brand"><div class="mark">ΠΓ</div><div class="brand-txt"><b>Λογιστικό Γραφείο</b><span>Παναγιώτης Γεωργίτσος · Αθήνα</span></div></div>
+      <a class="identity-link" href="#top" aria-label="Αρχική · Παναγιώτης Γεωργίτσος"><img class="identity-lockup" src="brand/wordmark.svg" alt="Παναγιώτης Γεωργίτσος · Λογιστικό γραφείο"></a>
       <p class="foot-note">Βιβλία, ΦΠΑ, μισθοδοσία και φορολογικές δηλώσεις, στην ώρα τους — για ελεύθερους επαγγελματίες, επιχειρήσεις και οικογένειες της Αθήνας.</p>
     </div>
     <div class="foot-right">
@@ -459,23 +512,145 @@ function drawProgress(){frame=0;const box=steps.getBoundingClientRect();const fo
 function routeLayout(){const box=steps.getBoundingClientRect();const pts=Array.from(steps.querySelectorAll('.node'),node=>{const r=node.getBoundingClientRect();return [r.x+r.width/2-box.x,r.y+r.height/2-box.y]});let d='M'+pts[0].join(' ');for(let i=1;i<pts.length;i++){const [x,y]=pts[i],[px,py]=pts[i-1],middle=(py+y)/2;d+=' C'+px+' '+middle+' '+x+' '+middle+' '+x+' '+y}paths.forEach(p=>p.setAttribute('d',d));length=paths[1].getTotalLength();paths[1].style.strokeDasharray=String(length);drawProgress()}
 new ResizeObserver(routeLayout).observe(steps);window.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(drawProgress)},{passive:true});routeLayout();
 </script>
-<dialog id="file-dialog" aria-labelledby="file-title"><button id="close-file" aria-label="Κλείσιμο φακέλου">×</button><span class="eyebrow" id="file-index"></span><h2 id="file-title"></h2><h3 id="file-sub"></h3><p id="file-description"></p><button id="prepare" class="btn btn-primary">Προετοιμασία συνάντησης →</button></dialog><script>
+<dialog id="file-dialog" aria-labelledby="file-title" aria-describedby="file-description">
+  <button type="button" id="close-file" autofocus aria-label="Κλείσιμο φακέλου">×</button>
+  <div class="file-pages">
+    <div class="file-sheet">
+      <span class="eyebrow" id="file-index"></span>
+      <h2 id="file-title"></h2>
+      <h3 id="file-sub"></h3>
+      <p id="file-description"></p>
+      <div class="file-insert">
+        <h4 id="insert-title"></h4>
+        <ul id="insert-items"></ul>
+      </div>
+      <button type="button" id="prepare" class="btn btn-primary">Προετοιμασία συνάντησης →</button>
+    </div>
+    <div class="file-cover" aria-hidden="true"><span></span></div>
+  </div>
+</dialog><script>
 const meetingTopics=[["ΦΠΑ","Βιβλία και περιοδικές δηλώσεις","Συζητάμε πώς εκδίδετε τα παραστατικά σας, πώς παρακολουθείτε τα έξοδα και ποια περίοδο θέλετε να ελέγξουμε.","Μια εικόνα των εσόδων και εξόδων της περιόδου","Ένα ενδεικτικό παραστατικό για το οποίο έχετε ερώτηση"],["ΕΦΚΑ","Εισφορές και ασφαλιστικές εκκρεμότητες","Εξετάζουμε μαζί την ασφαλιστική σας ιδιότητα και το ειδοποιητήριο ή την εκκρεμότητα που σας απασχολεί.","Το πιο πρόσφατο σχετικό ειδοποιητήριο","Την περίοδο και το ποσό για τα οποία θέλετε διευκρίνιση"],["Μισθοδοσία","Προσλήψεις και αποδοχές","Καταγράφουμε πόσα άτομα απασχολείτε, τα ωράριά τους και τις αλλαγές που προγραμματίζετε.","Τον αριθμό εργαζομένων και τα είδη ωραρίου","Τυχόν ημερομηνίες πρόσληψης ή αλλαγής ωραρίου"],["Ε1","Προσωπική φορολογική δήλωση","Ξεκινάμε από τις πηγές εισοδήματός σας και όσα άλλαξαν μέσα στη χρονιά.","Την προηγούμενη δήλωση, εφόσον υπάρχει","Σημειώσεις για αλλαγές σε εργασία, κατοικία ή οικογένεια"],["Έναρξη επιχείρησης","","","Μια περιγραφή της δραστηριότητας και της έδρας που σκέφτεστε","Τις πρώτες δαπάνες και την ημερομηνία που θέλετε να ξεκινήσετε"],["Αλλαγή λογιστή","","","Μια λίστα με τις υπηρεσίες που χρειάζεστε","Τις εκκρεμότητες που πρέπει να παραδοθούν στο νέο γραφείο"]];
-const dialog=document.getElementById('file-dialog'), topic=document.getElementById('topic');
-let selectedFile=0;
-document.querySelectorAll('[data-folder]').forEach(button=>button.addEventListener('click',()=>{
- selectedFile=Number(button.dataset.folder);const [title,subtitle,description]=meetingTopics[selectedFile];
- document.getElementById('file-index').textContent='Φάκελος 0'+(selectedFile+1);
- document.getElementById('file-title').textContent=title;document.getElementById('file-sub').textContent=subtitle;document.getElementById('file-description').textContent=description;dialog.showModal();
-}));
-document.getElementById('close-file').onclick=()=>dialog.close();
-dialog.onclick=e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()};
+const fileInserts = [
+  {
+    heading: 'Τι ελέγχουμε στα βιβλία',
+    entries: ['Παραστατικά πωλήσεων και αγορών της περιόδου', 'Διαφορές ανάμεσα στα βιβλία και στα διαβιβασμένα στοιχεία του myDATA']
+  },
+  {
+    heading: 'Τι διαβάζουμε στο ειδοποιητήριο',
+    entries: ['Τον μήνα και την ασφαλιστική ιδιότητα που αναγράφονται', 'Τις καταβολές ή τις διαφορές που χρειάζονται διερεύνηση']
+  },
+  {
+    heading: 'Πριν από την επόμενη μισθοδοσία',
+    entries: ['Νέες προσλήψεις και αλλαγές σε συμβάσεις ή ωράρια', 'Άδειες, απουσίες και στοιχεία για τις αποδοχές του μήνα']
+  },
+  {
+    heading: 'Τι άλλαξε μέσα στη χρονιά;',
+    entries: ['Πηγές εισοδήματος, κατοικία και οικογενειακή κατάσταση', 'Βεβαιώσεις ή προσυμπληρωμένα ποσά που θέλετε να ελέγξουμε μαζί']
+  }
+];
+const dialog = document.getElementById('file-dialog');
+const topic = document.getElementById('topic');
+const cover = dialog.querySelector('.file-cover');
+const sheet = dialog.querySelector('.file-sheet');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let selectedFile = 0;
+let fileButton;
+let fileMotion = [];
+let closingFile = false;
+
+function openFile(button) {
+  if (dialog.open) return;
+  selectedFile = Number(button.dataset.folder);
+  fileButton = button;
+  const [title, subtitle, description] = meetingTopics[selectedFile];
+  const insert = fileInserts[selectedFile];
+  dialog.dataset.service = String(selectedFile);
+  document.getElementById('file-index').textContent = 'Φάκελος 0' + (selectedFile + 1);
+  document.getElementById('file-title').textContent = title;
+  document.getElementById('file-sub').textContent = subtitle;
+  document.getElementById('file-description').textContent = description;
+  document.getElementById('insert-title').textContent = insert.heading;
+  document.getElementById('insert-items').replaceChildren(...insert.entries.map(text => {
+    const entry = document.createElement('li');
+    entry.textContent = text;
+    return entry;
+  }));
+  cover.firstElementChild.textContent = title;
+  button.setAttribute('aria-expanded','true');
+  dialog.showModal();
+  if (reducedMotion.matches || !dialog.animate) return;
+  const start = button.getBoundingClientRect();
+  const end = dialog.getBoundingClientRect();
+  const x = Math.max(-110, Math.min(110, start.x + start.width / 2 - end.x - end.width / 2));
+  const y = Math.max(-85, Math.min(85, start.y + start.height / 2 - end.y - end.height / 2));
+  const frames = {duration:530, fill:'both', easing:'cubic-bezier(.23,.83,.25,1)'};
+  fileMotion = [
+    dialog.animate([
+      {transform:'translate('+x+'px,'+y+'px) scale(.82) rotate(-2deg)', opacity:.2},
+      {transform:'none', opacity:1}
+    ], frames),
+    cover.animate([
+      {transform:'perspective(950px) rotateY(0deg)', opacity:1},
+      {transform:'perspective(950px) rotateY(-54deg)', opacity:1, offset:.55},
+      {transform:'perspective(950px) rotateY(-102deg)', opacity:0}
+    ], frames),
+    sheet.animate([
+      {transform:'translate(9px,9px) scale(.985)', opacity:.35},
+      {transform:'none', opacity:1}
+    ], frames)
+  ];
+}
+
+async function closeFile(goToGuide = false) {
+  if (!dialog.open || closingFile) return;
+  closingFile = true;
+  dialog.dataset.closing = '';
+  if (fileMotion.length && !reducedMotion.matches) {
+    fileMotion.forEach(animation => {
+      animation.playbackRate = -1.55;
+      animation.play();
+    });
+    await Promise.allSettled(fileMotion.map(animation => animation.finished));
+  }
+  dialog.close();
+  fileMotion.forEach(animation => animation.cancel());
+  fileMotion = [];
+  delete dialog.dataset.closing;
+  fileButton.setAttribute('aria-expanded','false');
+  closingFile = false;
+  if (goToGuide) {
+    topic.value = String(selectedFile);
+    updateGuide();
+    location.hash = 'office';
+    topic.focus({preventScroll:true});
+    document.getElementById('office').scrollIntoView();
+  } else {
+    fileButton.focus({preventScroll:true});
+  }
+}
+
+document.querySelectorAll('[data-folder]').forEach(button => {
+  button.setAttribute('aria-expanded','false');
+  button.setAttribute('aria-controls','file-dialog');
+  button.addEventListener('click',() => openFile(button));
+});
+document.getElementById('close-file').onclick = () => closeFile();
+dialog.addEventListener('cancel',event => {
+  event.preventDefault();
+  closeFile();
+});
+dialog.addEventListener('click',event => {
+  if (event.target !== dialog) return;
+  const bounds = dialog.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right ||
+      event.clientY < bounds.top || event.clientY > bounds.bottom) closeFile();
+});
 function updateGuide(){const [title,,,first,second]=meetingTopics[Number(topic.value)];
 const items=[first,second,document.getElementById('papers').value==='yes'?'Ξεχωρίστε όσα έγγραφα έχετε ήδη και σημειώστε τι λείπει.':'Σημειώστε τι γνωρίζετε ήδη και τι χρειάζεστε βοήθεια να βρείτε.',document.getElementById('place').value==='online'?'Έχετε τα σχετικά αρχεία διαθέσιμα στη συσκευή σας για τη συζήτηση.':'Πάρτε μαζί τις σημειώσεις σας και όσα σχετικά έγγραφα έχετε.'];
 document.getElementById('list-title').textContent='Η λίστα σας · '+title;
 document.getElementById('prep-list').replaceChildren(...items.map(text=>{const li=document.createElement('li');li.textContent=text;return li}))}
 document.querySelector('.guide').addEventListener('change',updateGuide);updateGuide();
-document.getElementById('prepare').onclick=()=>{dialog.close();topic.value=String(selectedFile);updateGuide();location.hash='office';topic.focus({preventScroll:true});document.getElementById('office').scrollIntoView()};
+document.getElementById('prepare').onclick = () => closeFile(true);
 document.getElementById('print-list').onclick=()=>window.print();
 </script><script>
 const photographs = [
@@ -507,5 +682,22 @@ function changePhoto(step) {
 document.querySelectorAll('[data-photo-step]').forEach(button => {
   button.addEventListener('click',() => changePhoto(Number(button.dataset.photoStep)));
 });
+</script><script>
+const navButton=document.querySelector('.menu-toggle');
+const primaryNav=document.getElementById('primary-navigation');
+function toggleNavigation(open) {
+  navButton.setAttribute('aria-expanded',String(open));
+  primaryNav.classList.toggle('open',open);
+}
+navButton.addEventListener('click',()=>toggleNavigation(navButton.getAttribute('aria-expanded')!=='true'));
+primaryNav.addEventListener('click',event=>{if(event.target.closest('a'))toggleNavigation(false)});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && navButton.getAttribute('aria-expanded')==='true'){
+    toggleNavigation(false);
+    navButton.focus();
+  }
+});
+window.matchMedia('(min-width:1141px)').addEventListener('change',()=>toggleNavigation(false));
 </script></body>
 </html>
+
