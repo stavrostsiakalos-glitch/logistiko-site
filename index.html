@@ -215,6 +215,18 @@
 .cta{isolation:isolate;background:linear-gradient(116deg,#432431,#663449);border-radius:4px 16px 5px 5px}.cta:after{content:"ΠΓ";font:italic clamp(140px,24vw,340px)/1 Georgia,serif;letter-spacing:-.13em;top:auto;bottom:-.24em;right:.09em;width:auto;height:auto;color:#ffffff0d;background:none;z-index:-1}.cta .eyebrow{color:#ebc9c2}
 @media(max-width:640px){#ypiresies .svc-grid{grid-template-columns:1fr}.stage{padding:22px 8px 30px}.cabinet{padding:16px 13px}.hero-grid{gap:20px}.hero .trust{margin-top:28px}.hero h1{font-size:clamp(48px,13vw,72px)}}
 @media print{#office .guide{box-shadow:none;border:0;padding:0}}
+
+/* Photography and the interactive archive share a single hero composition. */
+.hero{padding:62px 0 86px}.hero-grid{grid-template-columns:.92fr 1.08fr;gap:54px}.stage.photo-stage{background:none;box-shadow:none;display:block;padding:0;min-height:0;height:clamp(430px,38vw,510px);margin:0;overflow:visible;perspective:1600px}
+.hero-photograph{position:absolute;inset:0 22px 38px 0;overflow:hidden;border-radius:4px 24px 4px 4px;background:#c5b5a9}.photo-frames,.photo-frames img{position:absolute;inset:0;width:100%;height:100%}.photo-frames img{object-fit:cover;object-position:38% center;filter:saturate(.86)}.photo-frames img.current-photo{animation:develop 1.2s ease-out both}.photo-frames img.incoming-photo{animation:photo-in .45s ease both}
+.photo-controls{position:absolute;bottom:14px;left:14px;display:flex;align-items:center;gap:2px;padding:0 3px;background:#261d20ec;color:#fff7ed;border-radius:22px;z-index:2}.photo-controls button{width:39px;height:40px;color:inherit;font:19px var(--sans);background:transparent;border:0;cursor:pointer}.photo-controls span{font:11px var(--sans);font-variant-numeric:tabular-nums}.photo-controls button:focus-visible{outline:2px solid white;border-radius:50%}.photo-controls button:hover{color:#f7c6bd}
+.photo-stage .device{position:absolute;right:0;bottom:0;width:clamp(208px,18vw,265px);max-width:52%;z-index:3}.photo-stage .cabinet{padding:10px 9px 5px;background:#eee4db;box-shadow:1px 3px #bba99e,4px 6px #e1d4c7,8px 13px 24px #37262a42}.photo-stage .cab-head{font-size:9px;padding-bottom:9px}.photo-stage .folder{min-height:0;padding:7px 10px;grid-template-columns:22px 1fr 16px}.photo-stage .folder strong{font-size:18px}.photo-stage .folder small{font-size:10px;line-height:1.25}.photo-stage .folder+.folder{margin-top:5px}.photo-stage .folder:before{height:5px}.photo-stage .folders{padding:2px 0 4px}
+#tabBody{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);border-radius:4px 14px 4px 4px;padding:0;gap:0;overflow:hidden}.profile-photo{position:relative;min-height:330px;background:#d9ccc1;overflow:hidden}.profile-photo img{position:absolute;width:100%;height:100%;object-fit:cover;animation:develop .65s ease-out both}.profile-copy{padding:clamp(24px,4vw,46px)}.profile-copy .tb-intro p{max-width:52ch;margin-bottom:12px}.profile-copy .tb-list li{padding-block:9px}.profile-copy .link-arrow{margin-top:18px}
+@keyframes develop{from{transform:scale(1.045)}to{transform:scale(1)}}@keyframes photo-in{from{opacity:0;transform:scale(1.018)}to{opacity:1;transform:scale(1)}}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr;gap:28px}.stage.photo-stage{height:420px}.hero-photograph{inset:0 26px 27px 0}.photo-stage .device{width:240px}.hero{padding:42px 0 60px}}
+@media(max-width:640px){.hero{padding:28px 0 42px}.hero-grid{gap:25px}.stage.photo-stage{height:clamp(310px,86vw,390px)}.hero-photograph{inset:0 12px 48px 0;border-radius:3px 14px 3px 3px}.photo-stage .device{width:195px;max-width:56%}.photo-stage .cab-head{font-size:8px}.photo-stage .folder{padding:5px 8px;grid-template-columns:17px 1fr 14px;min-height:44px}.photo-stage .folder strong{font-size:16px}.photo-controls{bottom:auto;top:10px;left:10px}.photo-controls button{min-height:44px}.photo-stage .folder-index{font-size:9px}#tabBody{grid-template-columns:1fr}.profile-photo{min-height:0;aspect-ratio:2.15}.profile-photo img{object-position:50% 44%}.profile-copy{padding:22px}.hero .trust{margin-top:21px;padding-top:15px}}
+@media(prefers-reduced-motion:reduce){.photo-frames img,.profile-photo img{animation:none!important}}
+@media(max-width:640px){.hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}.hero-grid>div:first-child{display:contents}.hero-grid .eyebrow{order:0}.hero-grid h1{order:1;margin:12px 0 18px}.hero-grid .photo-stage{order:2}.hero-grid p.lead{order:3;margin-top:20px}.hero-grid .hero-cta{order:4;margin-top:20px;gap:16px}.hero-grid .trust{order:5}}
 </style>
 </head>
 <body>
@@ -260,7 +272,17 @@
           <span class="ti">myDATA</span><span class="ti">TAXISnet</span><span class="ti">e-ΕΦΚΑ</span><span class="ti">ΕΡΓΑΝΗ</span>
         </div>
       </div>
-      <div class="stage">
+      <div class="stage photo-stage">
+        <div class="hero-photograph">
+          <div class="photo-frames">
+            <img class="current-photo" src="media/6964119.webp" alt="Δύο άνθρωποι εξετάζουν μαζί έγγραφα σε ξύλινο τραπέζι" width="1200" height="800" fetchpriority="high">
+          </div>
+          <div class="photo-controls" role="group" aria-label="Προβολή φωτογραφιών">
+            <button type="button" data-photo-step="-1" aria-label="Προηγούμενη φωτογραφία">←</button>
+            <span id="photo-position" aria-live="polite">1 / 3</span>
+            <button type="button" data-photo-step="1" aria-label="Επόμενη φωτογραφία">→</button>
+          </div>
+        </div>
         <div class="device" id="device">
           <div class="cabinet"><div class="cab-head"><span>ΠΓ / ΑΡΧΕΙΟ ΓΡΑΦΕΙΟΥ</span><span>01—04</span></div><div class="folders"><button type="button" aria-haspopup="dialog" data-folder="0" class="folder" style="--i:0"><span class="folder-index">01</span><strong>ΦΠΑ</strong><small>Βιβλία & δηλώσεις</small><span class="open-arrow">↗</span></button><button type="button" aria-haspopup="dialog" data-folder="1" class="folder" style="--i:1"><span class="folder-index">02</span><strong>ΕΦΚΑ</strong><small>Ασφαλιστικές εισφορές</small><span class="open-arrow">↗</span></button><button type="button" aria-haspopup="dialog" data-folder="2" class="folder" style="--i:2"><span class="folder-index">03</span><strong>Μισθοδοσία</strong><small>Προσωπικό & αποδοχές</small><span class="open-arrow">↗</span></button><button type="button" aria-haspopup="dialog" data-folder="3" class="folder" style="--i:3"><span class="folder-index">04</span><strong>Ε1</strong><small>Φορολογική δήλωση</small><span class="open-arrow">↗</span></button></div></div>
         </div>
@@ -374,7 +396,21 @@ const clients=[
   {h:"Νέες επιχειρήσεις",p:"Ξεκινάτε κάτι; Σας βάζουμε σε σωστή βάση από την πρώτη μέρα, χωρίς λάθη που κοστίζουν αργότερα.",list:["Επιλογή νομικής μορφής και ΚΑΔ","Έναρξη στην εφορία και εγγραφή ΕΦΚΑ","Στήσιμο myDATA και τιμολόγησης","Ενημέρωση για φόρους και υποχρεώσεις","Καθαρός πρώτος μήνας λειτουργίας"]}
 ];
 const tabBody=document.getElementById('tabBody');
-function renderTab(i){const c=clients[i];tabBody.innerHTML='<div class="tb-intro"><h3>'+c.h+'</h3><p>'+c.p+'</p><a href="#epikoinonia" class="link-arrow">Κλείστε συνάντηση →</a></div><ul class="tb-list">'+c.list.map(x=>'<li><span class="tick">✓</span><span>'+x+'</span></li>').join('')+'</ul>';}
+const profilePhotos = [
+  ['8297220', 'Υπολογισμός εξόδων δίπλα σε παραστατικά'],
+  ['7681088', 'Συζήτηση πάνω σε οικονομική αναφορά'],
+  ['8296970', 'Έλεγχος εγγράφων και προσωπικών σημειώσεων'],
+  ['6964119', 'Προετοιμασία για την πρώτη συνεργασία']
+];
+function renderTab(i) {
+  const client = clients[i];
+  const [photo, description] = profilePhotos[i];
+  tabBody.innerHTML = '<div class="profile-photo"><img loading="lazy" decoding="async" src="media/'+photo+'.webp" alt="'+description+'"></div>'+
+    '<div class="profile-copy"><div class="tb-intro"><h3>'+client.h+'</h3><p>'+client.p+'</p></div>'+
+    '<ul class="tb-list">'+client.list.map(item=>'<li><span class="tick">✓</span><span>'+item+'</span></li>').join('')+'</ul>'+
+    '<a href="#epikoinonia" class="link-arrow">Κλείστε συνάντηση →</a></div>';
+  document.querySelectorAll('.tab').forEach((button, n) => button.setAttribute('aria-pressed',String(n===i)));
+}
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');renderTab(+t.dataset.i);}));
 renderTab(0);
 
@@ -441,5 +477,35 @@ document.getElementById('prep-list').replaceChildren(...items.map(text=>{const l
 document.querySelector('.guide').addEventListener('change',updateGuide);updateGuide();
 document.getElementById('prepare').onclick=()=>{dialog.close();topic.value=String(selectedFile);updateGuide();location.hash='office';topic.focus({preventScroll:true});document.getElementById('office').scrollIntoView()};
 document.getElementById('print-list').onclick=()=>window.print();
+</script><script>
+const photographs = [
+  ['6964119','Δύο άνθρωποι εξετάζουν μαζί έγγραφα σε ξύλινο τραπέζι'],
+  ['6899393','Αίθουσα συναντήσεων με φυσικό φως'],
+  ['8297220','Χέρια που ελέγχουν ποσά σε λογιστικό φύλλο']
+];
+const frames = document.querySelector('.photo-frames');
+let requestedPhoto = 0;
+let shownPhoto = 0;
+function changePhoto(step) {
+  requestedPhoto = (requestedPhoto + step + photographs.length) % photographs.length;
+  const index = requestedPhoto;
+  if (index === shownPhoto) return;
+  const next = new Image();
+  next.alt = photographs[index][1];
+  next.onload = () => {
+    if (index !== requestedPhoto || index === shownPhoto) return;
+    const last = frames.lastElementChild;
+    next.className = 'incoming-photo';
+    frames.append(next);
+    shownPhoto = index;
+    document.getElementById('photo-position').textContent = (index+1)+' / '+photographs.length;
+    setTimeout(() => last.remove(), 480);
+  };
+  next.onerror = () => { if (requestedPhoto === index) requestedPhoto = shownPhoto; };
+  next.src = 'media/'+photographs[index][0]+'.webp';
+}
+document.querySelectorAll('[data-photo-step]').forEach(button => {
+  button.addEventListener('click',() => changePhoto(Number(button.dataset.photoStep)));
+});
 </script></body>
 </html>
