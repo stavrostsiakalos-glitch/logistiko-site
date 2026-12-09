@@ -280,7 +280,19 @@ header.nav{background:#faf7f2f5;border-bottom:1px solid #d8ccc6}
 }
 @media (max-width:640px){.identity-lockup{width:clamp(175px,55vw,224px)}}
 @media print{.guide-letterhead{display:block;width:70mm;height:auto;margin:0 0 14mm}.guide-letterhead ~ .eyebrow{display:block;color:#703044}#office h2{margin:3mm 0}.guide #list-result{border-color:#703044}.guide #prep-list li{break-inside:avoid}}
-</style>
+.work-split{margin:2px 0 0}.work-split>div{padding:11px 0;border-top:1px solid var(--paper-edge)}.work-split dt,.case-notes dt{font-size:.87rem;font-weight:750;color:var(--wine)}.work-split dd,.case-notes dd{margin:.28em 0 0;line-height:1.55}.switch-note{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin-top:clamp(36px,5vw,72px);padding:clamp(22px,3.6vw,46px);background:#f1e9e3;border-left:3px solid var(--wine)}.switch-note h3{font:650 clamp(24px,3.3vw,40px)/1.1 var(--display);letter-spacing:-.04em;margin-bottom:12px}.switch-note>div{align-self:center}.switch-note .link-arrow{margin-top:14px}.case-example{background:#f9f4ed}.case-spread{display:grid;grid-template-columns:1fr 1.2fr;gap:8%;align-items:start}.case-spread h2{max-width:13em;margin:.45em 0 0;font:650 clamp(32px,4.4vw,58px)/1.12 var(--display);letter-spacing:-.045em}.case-notes{margin:0}.case-notes>div{border-top:1px solid var(--paper-edge);padding:15px 0}.case-notes>div:first-child{border-top:2px solid var(--wine)}#allagi-logisti{scroll-margin-top:105px}@media(max-width:700px){.switch-note,.case-spread{grid-template-columns:1fr;gap:22px}.switch-note{padding:22px}.case-spread h2{margin-bottom:4px}}
+
+.step,.step:nth-of-type(even){background:transparent;border:0;box-shadow:none;padding:0}
+.step-sheet{padding:26px 28px;background:#fffaf5;border:1px solid #d7cbc7;border-radius:8px;box-shadow:0 5px 12px -9px #42263340;transform-origin:calc(50% + 5px) 0}
+.photo-stage .device{transform:none;will-change:auto}
+@media(min-width:961px) and (prefers-reduced-motion:no-preference){
+ .photo-stage .photo-frames{inset:-8px 0;height:calc(100% + 16px);transform:scale(var(--photo-depth,1.03)) translateY(var(--photo-rise,0px))}
+ .photo-stage .cabinet{box-shadow:1px 3px #bba99e,4px 6px #e1d4c7,8px var(--cabinet-height,18px) var(--cabinet-blur,29px) #37262a42}
+ .step-sheet{transform:perspective(1200px) rotateX(var(--sheet-pitch,0deg)) rotateZ(var(--sheet-roll,0deg));box-shadow:0 var(--sheet-shadow-y,5px) var(--sheet-shadow-blur,12px) -9px #42263343}
+}
+@media(max-width:640px){.step-sheet{padding:19px}}
+@media(prefers-reduced-motion:reduce){.steps .route .progress{stroke-dasharray:none!important;stroke-dashoffset:0!important}}
+#service-page{display:table;margin-top:15px}.transfer-page{display:table;color:var(--wine);text-decoration:underline;text-underline-offset:4px;margin:12px 0}.svc h3:after{content:" ↗";font-size:.65em;color:var(--wine)}.svc:focus-visible{outline:2px solid var(--wine);outline-offset:3px}</style>
 <link rel="icon" type="image/svg+xml" href="brand/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="brand/touch-icon.png">
 <meta name="theme-color" content="#703044">
@@ -289,7 +301,7 @@ header.nav{background:#faf7f2f5;border-bottom:1px solid #d8ccc6}
 
 <div class="announce">
   <div class="wrap">
-    <span>Η πρώτη συνάντηση είναι πάντα δωρεάν — <a href="#epikoinonia">κλείστε ραντεβού</a></span>
+    <span>Η πρώτη συνάντηση είναι πάντα δωρεάν — <a href="/epikoinonia/">κλείστε ραντεβού</a></span>
     <span class="date" id="todayDate"></span>
   </div>
 </div>
@@ -297,14 +309,8 @@ header.nav{background:#faf7f2f5;border-bottom:1px solid #d8ccc6}
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="identity-link" href="#top" aria-label="Αρχική · Παναγιώτης Γεωργίτσος"><img class="identity-lockup" src="brand/wordmark.svg" alt="Παναγιώτης Γεωργίτσος · Λογιστικό γραφείο"></a>
-    <nav class="links" id="primary-navigation" aria-label="Κύρια πλοήγηση">
-      <a href="#pelates">Με ποιους</a>
-      <a href="#ypiresies">Υπηρεσίες</a>
-      <a href="#diadikasia">Διαδικασία</a>
-      <a href="#prothesmies">Προθεσμίες</a>
-      <a href="#epikoinonia">Επικοινωνία</a>
-    </nav>
-    <a href="#epikoinonia" class="btn btn-primary">Κλείστε ραντεβού</a>
+    <nav class="links" id="primary-navigation" aria-label="Κύρια πλοήγηση"><a href="/grafeio/">Το γραφείο</a><a href="/ypiresies/">Υπηρεσίες</a><a href="/ergaleia/">Εργαλεία</a><a href="/prothesmies/">Προθεσμίες</a><a href="/epikoinonia/">Επικοινωνία</a></nav>
+    <a href="/epikoinonia/" class="btn btn-primary">Κλείστε ραντεβού</a>
     <button type="button" aria-label="Μενού πλοήγησης" aria-controls="primary-navigation" aria-expanded="false" class="menu-toggle"><span aria-hidden="true">☰</span></button>
   </div>
 </header>
@@ -317,8 +323,8 @@ header.nav{background:#faf7f2f5;border-bottom:1px solid #d8ccc6}
         <h1>Τα χαρτιά σας,<br><em>σε τάξη.</em></h1>
         <p class="lead">Βιβλία, ΦΠΑ, μισθοδοσία και φορολογικές δηλώσεις για ελεύθερους επαγγελματίες, μικρές επιχειρήσεις και οικογένειες.</p>
         <div class="hero-cta">
-          <a href="#epikoinonia" class="btn btn-primary">Κλείστε δωρεάν συνάντηση →</a>
-          <a href="#ypiresies" class="link-arrow">Δείτε τι αναλαμβάνουμε →</a>
+          <a href="/epikoinonia/" class="btn btn-primary">Κλείστε δωρεάν συνάντηση →</a>
+          <a href="/ypiresies/" class="link-arrow">Δείτε τι αναλαμβάνουμε →</a>
         </div>
         <div class="trust">
           <span class="tl">Δουλεύουμε με</span>
@@ -328,7 +334,7 @@ header.nav{background:#faf7f2f5;border-bottom:1px solid #d8ccc6}
       <div class="stage photo-stage">
         <div class="hero-photograph">
           <div class="photo-frames">
-            <img class="current-photo" src="media/6964119.webp" alt="Δύο άνθρωποι εξετάζουν μαζί έγγραφα σε ξύλινο τραπέζι" width="1200" height="800" fetchpriority="high">
+            <img class="current-photo" src="media/6899393.webp" alt="Αίθουσα συναντήσεων με φυσικό φως" width="1200" height="800" fetchpriority="high">
           </div>
           <div class="photo-controls" role="group" aria-label="Προβολή φωτογραφιών">
             <button type="button" data-photo-step="-1" aria-label="Προηγούμενη φωτογραφία">←</button>
@@ -361,13 +367,17 @@ header.nav{background:#faf7f2f5;border-bottom:1px solid #d8ccc6}
   <div class="wrap">
     <div class="sec-head"><span class="sec-num">02</span><span class="eyebrow">Υπηρεσίες</span><h2>Οι υπηρεσίες του γραφείου</h2></div>
     <div class="svc-grid">
-      <div class="svc"><div class="ic">01</div><h3>Βιβλία &amp; ΦΠΑ</h3><p>Απλογραφικά ή διπλογραφικά βιβλία, myDATA και κάθε δήλωση ΦΠΑ, ενημερωμένα μήνα με μήνα.</p></div>
-      <div class="svc"><div class="ic">02</div><h3>Φορολογικές δηλώσεις</h3><p>Ε1, Ε2 και Ε3 για ιδιώτες και ελεύθερους επαγγελματίες, με όλες τις εκπτώσεις και έγκαιρη υποβολή.</p></div>
-      <div class="svc"><div class="ic">03</div><h3>Μισθοδοσία &amp; ΕΡΓΑΝΗ</h3><p>Μισθοί, εκκαθαριστικά, εισφορές και κάθε δήλωση στην ΕΡΓΑΝΗ για επιχειρήσεις με προσωπικό.</p></div>
-      <div class="svc"><div class="ic">04</div><h3>Έναρξη επιχείρησης</h3><p>Η σωστή νομική μορφή, οι εγγραφές και ένας καθαρός πρώτος μήνας για νέες επιχειρήσεις.</p></div>
-      <div class="svc"><div class="ic">05</div><h3>Ασφαλιστικά &amp; ΕΦΚΑ</h3><p>Ασφαλιστικές κατηγορίες, ρυθμίσεις οφειλών και συντάξεις στον e-ΕΦΚΑ, για λογαριασμό σας.</p></div>
-      <div class="svc"><div class="ic">06</div><h3>Φορολογικές συμβουλές</h3><p>Καθαρές απαντήσεις πριν αποφασίσετε: επενδύσεις, ακίνητα, κληρονομιές και έλεγχοι.</p></div>
+      <a class="svc" href="/ypiresies/vivlia-fpa/"><div class="ic">01</div><h3>Βιβλία &amp; ΦΠΑ</h3><p>Απλογραφικά ή διπλογραφικά βιβλία, myDATA και κάθε δήλωση ΦΠΑ, ενημερωμένα μήνα με μήνα.</p></a>
+      <a class="svc" href="/ypiresies/forologikes-diloseis/"><div class="ic">02</div><h3>Φορολογικές δηλώσεις</h3><p>Ε1, Ε2 και Ε3 για ιδιώτες και ελεύθερους επαγγελματίες, με όλες τις εκπτώσεις και έγκαιρη υποβολή.</p></a>
+      <a class="svc" href="/ypiresies/misthodosia/"><div class="ic">03</div><h3>Μισθοδοσία &amp; ΕΡΓΑΝΗ</h3><p>Μισθοί, εκκαθαριστικά, εισφορές και κάθε δήλωση στην ΕΡΓΑΝΗ για επιχειρήσεις με προσωπικό.</p></a>
+      <a class="svc" href="/ypiresies/enarxi/"><div class="ic">04</div><h3>Έναρξη επιχείρησης</h3><p>Η σωστή νομική μορφή, οι εγγραφές και ένας καθαρός πρώτος μήνας για νέες επιχειρήσεις.</p></a>
+      <a class="svc" href="/ypiresies/efka/"><div class="ic">05</div><h3>Ασφαλιστικά &amp; ΕΦΚΑ</h3><p>Ασφαλιστικές κατηγορίες, ρυθμίσεις οφειλών και συντάξεις στον e-ΕΦΚΑ, για λογαριασμό σας.</p></a>
+      <a class="svc" href="/ypiresies/symvouleftiki/"><div class="ic">06</div><h3>Φορολογικές συμβουλές</h3><p>Καθαρές απαντήσεις πριν αποφασίσετε: επενδύσεις, ακίνητα, κληρονομιές και έλεγχοι.</p></a>
     </div>
+    <aside class="switch-note" aria-labelledby="switch-title">
+      <div><h3 id="switch-title">Αλλάζετε λογιστή;</h3><p>Στο πρώτο τηλεφώνημα ξεκινάμε από την επόμενη υποχρέωσή σας. Συμφωνούμε από ποια ημερομηνία αναλαμβάνει το νέο γραφείο και ποιος θα χειριστεί ό,τι εκκρεμεί.</p></div>
+      <div><p>Για την παράδοση, συγκεντρώνουμε σε μία λίστα τα διαθέσιμα αρχεία, τα στοιχεία που λείπουν και τις ανοιχτές υποθέσεις.</p><a class="transfer-page" href="/allagi-logisti/">Πώς γίνεται η αλλαγή →</a> <a class="link-arrow" href="#allagi-logisti">Η λίστα για την αλλαγή λογιστή <span aria-hidden="true">→</span></a></div>
+    </aside>
   </div>
 </section>
 
@@ -375,16 +385,26 @@ header.nav{background:#faf7f2f5;border-bottom:1px solid #d8ccc6}
   <div class="wrap">
     <div class="sec-head"><span class="sec-num">03</span><span class="eyebrow">Πώς δουλεύουμε</span><h2>Από το πρώτο τηλέφωνο<br>σε μια ήσυχη χρονιά.</h2></div>
     <div class="steps">
-      <div class="step"><div class="node"></div><div class="snum">01</div><div class="swhen">30 λεπτά</div><h3>Δωρεάν πρώτη συνάντηση</h3><p>Μισή ώρα στο γραφείο ή online. Φέρτε την τελευταία σας δήλωση και πείτε μας με τι ασχολείστε.</p></div>
-      <div class="step"><div class="node"></div><div class="snum">02</div><div class="swhen">1 εβδομάδα</div><h3>Μαζεύουμε τα χαρτιά</h3><p>Με τη δική σας εξουσιοδότηση αντλούμε ό,τι χρειάζεται από το TAXISnet και το myDATA. Τα υπόλοιπα μας τα δίνετε μία φορά.</p></div>
-      <div class="step"><div class="node"></div><div class="snum">03</div><div class="swhen">κάθε μήνα</div><h3>Ένας μηνιαίος ρυθμός</h3><p>Βιβλία, ΦΠΑ, εισφορές και μισθοδοσία τρέχουν κάθε μήνα. Σας στέλνουμε ένα σύντομο μήνυμα μόνο όταν χρειαζόμαστε κάτι.</p></div>
-      <div class="step"><div class="node"></div><div class="snum">04</div><div class="swhen">μία φορά τον χρόνο</div><h3>Η χρονιά κλείνει καθαρά</h3><p>Ετήσια δήλωση, ισολογισμός αν χρειάζεται, και μια συνάντηση για να σχεδιάσουμε την επόμενη χρονιά.</p></div>
+      <div class="step"><div class="node"></div><div class="step-sheet"><div class="snum">01</div><div class="swhen">30 λεπτά</div><h3>Δωρεάν πρώτη συνάντηση</h3><p>Μισή ώρα στο γραφείο ή online. Φέρτε την τελευταία σας δήλωση και πείτε μας με τι ασχολείστε.</p></div></div>
+      <div class="step"><div class="node"></div><div class="step-sheet"><div class="snum">02</div><div class="swhen">1 εβδομάδα</div><h3>Μαζεύουμε τα χαρτιά</h3><p>Με τη δική σας εξουσιοδότηση αντλούμε ό,τι χρειάζεται από το TAXISnet και το myDATA. Τα υπόλοιπα μας τα δίνετε μία φορά.</p></div></div>
+      <div class="step"><div class="node"></div><div class="step-sheet"><div class="snum">03</div><div class="swhen">κάθε μήνα</div><h3>Ένας μηνιαίος ρυθμός</h3><p>Βιβλία, ΦΠΑ, εισφορές και μισθοδοσία τρέχουν κάθε μήνα. Σας στέλνουμε ένα σύντομο μήνυμα μόνο όταν χρειαζόμαστε κάτι.</p></div></div>
+      <div class="step"><div class="node"></div><div class="step-sheet"><div class="snum">04</div><div class="swhen">μία φορά τον χρόνο</div><h3>Η χρονιά κλείνει καθαρά</h3><p>Ετήσια δήλωση, ισολογισμός αν χρειάζεται, και μια συνάντηση για να σχεδιάσουμε την επόμενη χρονιά.</p></div></div>
     </div>
     <p class="process-foot">Αρχειοθετήθηκε. Χωρίς εκπλήξεις.</p>
   </div>
 </section>
 
-<section id="worksheet" class="sec"><div class="wrap office"><div><span class="eyebrow">Εργαλεία γραφείου</span><h2>Υπολογισμός ΦΠΑ</h2><p>Συμπληρώστε το ποσό και τον συντελεστή του παραστατικού σας.</p></div><div class="browser"><div class="sheet-head"><span>ΠΓ / ΛΟΓΙΣΤΙΚΟ ΓΡΑΦΕΙΟ</span><span>Φ.01</span></div><div class="b-body"><h2>Φύλλο υπολογισμού</h2><p><label>Υπολογισμός <select id="direction"><option value="add">Από καθαρή σε τελική αξία</option><option value="extract">Από τελική σε καθαρή αξία</option></select></label></p><div class="inputs"><label><span id="amount-label">Καθαρή αξία (€)</span><input id="net" type="number" min="0" step=".01" value="100"></label><label>Συντελεστής (%)<input id="rate" type="number" min="0" max="100" step=".01" value="24"></label></div><div class="mini-row">Ποσό ΦΠΑ <b id="tax"></b></div><div class="sum"><span id="result-label">Τελικό ποσό</span><output id="gross" aria-live="polite"></output></div></div></div></div></section><section class="sec" id="office"><div class="wrap office"><div><img class="guide-letterhead" src="brand/wordmark.svg" alt="Παναγιώτης Γεωργίτσος · Λογιστικό γραφείο"><span class="eyebrow">Πρώτη συνάντηση</span><h2>Τι να ετοιμάσω;</h2><p>Διαλέξτε θέμα για να φτιάξετε τη δική σας λίστα προετοιμασίας.</p></div><div class="guide"><label>Θέμα συνάντησης<select id="topic"><option value="0">ΦΠΑ</option><option value="1">ΕΦΚΑ</option><option value="2">Μισθοδοσία</option><option value="3">Ε1</option><option value="4">Έναρξη επιχείρησης</option><option value="5">Αλλαγή λογιστή</option></select></label><label>Έχετε ήδη σχετικά έγγραφα;<select id="papers"><option value="yes">Ναι, έχω κάποια έγγραφα</option><option value="no">Όχι ακόμη</option></select></label><label>Πώς θα γίνει η συνάντηση;<select id="place"><option value="office">Στο γραφείο</option><option value="online">Online</option></select></label><div id="list-result" aria-live="polite"><h3 id="list-title"></h3><ul id="prep-list"></ul></div><button type="button" class="btn btn-primary" id="print-list">Εκτύπωση λίστας</button></div></div></section>
+<section id="ypothesi" class="sec case-example" aria-labelledby="case-title">
+  <div class="wrap case-spread">
+    <div><span class="eyebrow">Ενδεικτικό σενάριο</span><h2 id="case-title">Η πρώτη πρόσληψη σε ένα μικρό κατάστημα</h2></div>
+    <dl class="case-notes">
+      <div><dt>Το ερώτημα</dt><dd>Μια ιδιοκτήτρια καταστήματος θέλει να προσλάβει τον πρώτο της υπάλληλο. Ποια στοιχεία χρειάζεται να συγκεντρώσει και τι θα λαμβάνει κάθε μήνα;</dd></div>
+      <div><dt>Στη συνάντηση</dt><dd>Συζητάμε την ημερομηνία έναρξης, τα καθήκοντα και το προβλεπόμενο ωράριο. Καταγράφουμε ποια στοιχεία υπάρχουν ήδη και ποια μένουν να διευκρινιστούν.</dd></div>
+      <div><dt>Τι παίρνει μαζί της</dt><dd>Μια λίστα προετοιμασίας για την πρόσληψη και ένα δείγμα της μηνιαίας κατάστασης μισθοδοσίας, ώστε να ξέρει τι να περιμένει.</dd></div>
+    </dl>
+  </div>
+</section>
+<section id="worksheet" class="sec"><div class="wrap office"><div><span class="eyebrow">Εργαλεία γραφείου</span><h2>Υπολογισμός ΦΠΑ</h2><p>Συμπληρώστε το ποσό και τον συντελεστή του παραστατικού σας.</p></div><div class="browser"><div class="sheet-head"><span>ΠΓ / ΛΟΓΙΣΤΙΚΟ ΓΡΑΦΕΙΟ</span><span>Φ.01</span></div><div class="b-body"><h2>Φύλλο υπολογισμού</h2><p><label>Υπολογισμός <select id="direction"><option value="add">Από καθαρή σε τελική αξία</option><option value="extract">Από τελική σε καθαρή αξία</option></select></label></p><div class="inputs"><label><span id="amount-label">Καθαρή αξία (€)</span><input id="net" type="number" min="0" step=".01" value="100"></label><label>Συντελεστής (%)<input id="rate" type="number" min="0" max="100" step=".01" value="24"></label></div><div class="mini-row">Ποσό ΦΠΑ <b id="tax"></b></div><div class="sum"><span id="result-label">Τελικό ποσό</span><output id="gross" aria-live="polite"></output></div></div></div></div></section><section class="sec" id="office"><div class="wrap office"><div><img class="guide-letterhead" src="brand/wordmark.svg" alt="Παναγιώτης Γεωργίτσος · Λογιστικό γραφείο"><span class="eyebrow">Πρώτη συνάντηση</span><h2>Τι να ετοιμάσω;</h2><p>Διαλέξτε θέμα για να φτιάξετε τη δική σας λίστα προετοιμασίας.</p></div><div class="guide" id="allagi-logisti"><label>Θέμα συνάντησης<select id="topic"><option value="0">ΦΠΑ</option><option value="1">ΕΦΚΑ</option><option value="2">Μισθοδοσία</option><option value="3">Ε1</option><option value="4">Έναρξη επιχείρησης</option><option value="5">Αλλαγή λογιστή</option></select></label><label>Έχετε ήδη σχετικά έγγραφα;<select id="papers"><option value="yes">Ναι, έχω κάποια έγγραφα</option><option value="no">Όχι ακόμη</option></select></label><label>Πώς θα γίνει η συνάντηση;<select id="place"><option value="office">Στο γραφείο</option><option value="online">Online</option></select></label><div id="list-result" aria-live="polite"><h3 id="list-title"></h3><ul id="prep-list"></ul></div><button type="button" class="btn btn-primary" id="print-list">Εκτύπωση λίστας</button></div></div></section>
 
 <section class="sec sec-soft reveal" id="prothesmies">
   <div class="wrap">
@@ -395,7 +415,7 @@ header.nav{background:#faf7f2f5;border-bottom:1px solid #d8ccc6}
       <button class="fbtn" data-f="company">Εταιρεία</button>
       <button class="fbtn" data-f="individual">Ιδιώτης</button>
     </div>
-    <div class="dl-grid" id="dlGrid"></div>
+    <div class="dl-grid" id="dlGrid"></div><p><a class="link-arrow" href="/prothesmies/">Δείτε τις επίσημες πηγές προθεσμιών →</a></p>
   </div>
 </section>
 
@@ -424,8 +444,8 @@ header.nav{background:#faf7f2f5;border-bottom:1px solid #d8ccc6}
       <p class="foot-note">Βιβλία, ΦΠΑ, μισθοδοσία και φορολογικές δηλώσεις, στην ώρα τους — για ελεύθερους επαγγελματίες, επιχειρήσεις και οικογένειες της Αθήνας.</p>
     </div>
     <div class="foot-right">
-      <div class="foot-col"><h4>Σελίδες</h4><a href="#ypiresies">Υπηρεσίες</a><a href="#diadikasia">Διαδικασία</a><a href="#prothesmies">Προθεσμίες</a></div>
-      <div class="foot-col"><h4>Επικοινωνία</h4><a href="#epikoinonia">Email υπό καταχώριση</a><a href="#epikoinonia">Αθήνα</a></div>
+      <div class="foot-col"><h4>Σελίδες</h4><a href="/odigos/">Οδηγός συνάντησης</a><a href="/allagi-logisti/">Αλλαγή λογιστή</a><a href="/ergaleia/">Εργαλεία</a><a href="/ypiresies/">Υπηρεσίες</a><a href="/grafeio/">Διαδικασία</a><a href="/prothesmies/">Προθεσμίες</a></div>
+      <div class="foot-col"><h4>Επικοινωνία</h4><a href="/epikoinonia/">Email υπό καταχώριση</a><a href="/epikoinonia/">Αθήνα</a></div>
     </div>
   </div>
   <div class="wrap foot-bottom">© <span id="yr"></span> Λογιστικό Γραφείο Παναγιώτης Γεωργίτσος · Αθήνα</div>
@@ -442,11 +462,35 @@ const mo3=["Ιαν","Φεβ","Μαρ","Απρ","Μάι","Ιουν","Ιουλ","�
 document.getElementById('todayDate').textContent=wd[now.getDay()]+" "+now.getDate()+" "+mo3[now.getMonth()];
 document.getElementById('yr').textContent=now.getFullYear();
 
-const clients=[
-  {h:"Ελεύθεροι επαγγελματίες",p:"Γιατροί, μηχανικοί, γραφίστες, τεχνίτες: εσείς κάνετε τη δουλειά σας, εμείς φροντίζουμε να είστε εντάξει.",list:["Βιβλία εσόδων-εξόδων, συγχρονισμένα με το myDATA","Τριμηνιαίες δηλώσεις ΦΠΑ","Εισφορές ΕΦΚΑ και σωστή ασφαλιστική κατηγορία","Ε1 και Ε3 κάθε άνοιξη","Υπενθύμιση πριν από κάθε προθεσμία"]},
-  {h:"Εταιρείες",p:"ΟΕ, ΕΕ, ΙΚΕ, ΑΕ: διπλογραφικά βιβλία, μισθοδοσία και ισολογισμός, με έναν άνθρωπο υπεύθυνο για όλα.",list:["Διπλογραφικά βιβλία και μηνιαίος ΦΠΑ","Μισθοδοσία και δηλώσεις ΕΡΓΑΝΗ","Ισολογισμοί και δημοσιεύσεις ΓΕΜΗ","Φόρος εισοδήματος νομικών προσώπων","Παρακολούθηση ταμειακών ροών"]},
-  {h:"Ιδιώτες",p:"Μισθωτοί, συνταξιούχοι, ιδιοκτήτες ακινήτων: η δήλωσή σας σωστά, με όλες τις εκπτώσεις που δικαιούστε.",list:["Ε1 και Ε2 για ακίνητα και ενοίκια","Υπολογισμός φόρου και τεκμηρίων","Εκπτώσεις, δαπάνες και επιδόματα","Ρυθμίσεις οφειλών προς την εφορία","Κληρονομιές και γονικές παροχές"]},
-  {h:"Νέες επιχειρήσεις",p:"Ξεκινάτε κάτι; Σας βάζουμε σε σωστή βάση από την πρώτη μέρα, χωρίς λάθη που κοστίζουν αργότερα.",list:["Επιλογή νομικής μορφής και ΚΑΔ","Έναρξη στην εφορία και εγγραφή ΕΦΚΑ","Στήσιμο myDATA και τιμολόγησης","Ενημέρωση για φόρους και υποχρεώσεις","Καθαρός πρώτος μήνας λειτουργίας"]}
+const clients = [
+  {
+    h: 'Ελεύθεροι επαγγελματίες',
+    p: 'Η συνεργασία για τα βιβλία και τα παραστατικά σας.',
+    give: 'Συγκεντρώνετε τα παραστατικά σας και σημειώνετε τις συναλλαγές που θέλετε να συζητήσουμε.',
+    do: 'Ελέγχουμε τα στοιχεία, συζητάμε τυχόν διαφορές και ετοιμάζουμε τις συμφωνημένες δηλώσεις.',
+    get: 'Αντίγραφα των δηλώσεων που υποβλήθηκαν και σύνοψη με όσα χρειάζονται τη δική σας προσοχή.'
+  },
+  {
+    h: 'Εταιρείες',
+    p: 'Πώς οργανώνεται ένας μήνας μισθοδοσίας για μια επιχείρηση με προσωπικό.',
+    give: 'Μας ενημερώνετε για προσλήψεις, άδειες, απουσίες και αλλαγές στις αποδοχές ή στο ωράριο.',
+    do: 'Ελέγχουμε μαζί σας τις μεταβολές και υπολογίζουμε τη μισθοδοσία για τη συμφωνημένη περίοδο.',
+    get: 'Εκκαθαριστικά αποδοχών και συγκεντρωτική κατάσταση μισθοδοσίας για τον μήνα.'
+  },
+  {
+    h: 'Ιδιώτες',
+    p: 'Η προετοιμασία της προσωπικής φορολογικής σας δήλωσης.',
+    give: 'Σημειώνετε τι άλλαξε στην εργασία, στην οικογένεια ή στην κατοικία σας και συγκεντρώνετε τις σχετικές βεβαιώσεις.',
+    do: 'Εξετάζουμε τα διαθέσιμα στοιχεία και συζητάμε μαζί σας ό,τι χρειάζεται διευκρίνιση πριν από την υποβολή.',
+    get: 'Αντίγραφο της δήλωσης και ενημέρωση για το αποτέλεσμα της εκκαθάρισης.'
+  },
+  {
+    h: 'Νέες επιχειρήσεις',
+    p: 'Η πρώτη συζήτηση για τη δραστηριότητα που σχεδιάζετε.',
+    give: 'Περιγράφετε τι θα προσφέρετε, σε ποιους θα απευθύνεστε και πότε υπολογίζετε να ξεκινήσετε.',
+    do: 'Εξετάζουμε τη δραστηριότητα, την έδρα και τις επιλογές οργάνωσης με βάση το δικό σας πλάνο.',
+    get: 'Λίστα προετοιμασίας για την έναρξη, με τα στοιχεία που λείπουν και το επόμενο βήμα.'
+  }
 ];
 const tabBody=document.getElementById('tabBody');
 const profilePhotos = [
@@ -460,8 +504,10 @@ function renderTab(i) {
   const [photo, description] = profilePhotos[i];
   tabBody.innerHTML = '<div class="profile-photo"><img loading="lazy" decoding="async" src="media/'+photo+'.webp" alt="'+description+'"></div>'+
     '<div class="profile-copy"><div class="tb-intro"><h3>'+client.h+'</h3><p>'+client.p+'</p></div>'+
-    '<ul class="tb-list">'+client.list.map(item=>'<li><span class="tick">✓</span><span>'+item+'</span></li>').join('')+'</ul>'+
-    '<a href="#epikoinonia" class="link-arrow">Κλείστε συνάντηση →</a></div>';
+    '<dl class="work-split"><div><dt>Εσείς</dt><dd>'+client.give+'</dd></div>'+
+    '<div><dt>Το γραφείο</dt><dd>'+client.do+'</dd></div>'+
+    '<div><dt>Τι παραλαμβάνετε</dt><dd>'+client.get+'</dd></div></dl>'+
+    '<a href="/epikoinonia/" class="link-arrow">Κλείστε συνάντηση →</a></div>';
   document.querySelectorAll('.tab').forEach((button, n) => button.setAttribute('aria-pressed',String(n===i)));
 }
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');renderTab(+t.dataset.i);}));
@@ -492,11 +538,6 @@ function renderDeadlines(f){
 document.querySelectorAll('.fbtn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderDeadlines(b.dataset.f);}));
 renderDeadlines('all');
 
-const device=document.getElementById('device');const stage=device.closest('.stage');let mx=0,my=0;
-function updateDevice(){const r=stage.getBoundingClientRect();const vh=window.innerHeight;const center=r.top+r.height/2;const prog=Math.max(-1,Math.min(1,(center-vh/2)/(vh/1.1)));const rx=6-prog*9+my*5;const ry=-12+mx*9;device.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)';}
-window.addEventListener('scroll',updateDevice,{passive:true});
-window.addEventListener('mousemove',e=>{mx=(e.clientX/window.innerWidth-.5);my=(e.clientY/window.innerHeight-.5);updateDevice();},{passive:true});
-window.addEventListener('resize',updateDevice);updateDevice();
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
@@ -507,10 +548,73 @@ const route=document.createElementNS(svgNS,'svg');
 route.setAttribute('class','route');route.setAttribute('aria-hidden','true');
 const paths=['track','progress'].map(name=>{const p=document.createElementNS(svgNS,'path');p.setAttribute('class',name);route.append(p);return p});
 steps.append(route);
-let length=0, frame=0;
-function drawProgress(){frame=0;const box=steps.getBoundingClientRect();const focus=innerHeight*.68-box.top;let lo=0,hi=length;for(let i=0;i<12;i++){const mid=(lo+hi)/2;if(paths[1].getPointAtLength(mid).y<focus)lo=mid;else hi=mid}paths[1].style.strokeDashoffset=String(length-hi)}
-function routeLayout(){const box=steps.getBoundingClientRect();const pts=Array.from(steps.querySelectorAll('.node'),node=>{const r=node.getBoundingClientRect();return [r.x+r.width/2-box.x,r.y+r.height/2-box.y]});let d='M'+pts[0].join(' ');for(let i=1;i<pts.length;i++){const [x,y]=pts[i],[px,py]=pts[i-1],middle=(py+y)/2;d+=' C'+px+' '+middle+' '+x+' '+middle+' '+x+' '+y}paths.forEach(p=>p.setAttribute('d',d));length=paths[1].getTotalLength();paths[1].style.strokeDasharray=String(length);drawProgress()}
-new ResizeObserver(routeLayout).observe(steps);window.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(drawProgress)},{passive:true});routeLayout();
+
+const richScroll = window.matchMedia('(min-width: 961px) and (prefers-reduced-motion: no-preference)');
+const staticScroll = window.matchMedia('(prefers-reduced-motion: reduce)');
+const photoStage = document.querySelector('.photo-stage');
+const cards = Array.from(steps.querySelectorAll('.step'));
+let pinPositions = [], routeLength = 0, scrollFrame = 0;
+
+function bounded(value) { return Math.max(0,Math.min(1,value)); }
+
+function paintScroll() {
+  scrollFrame = 0;
+  const section = steps.getBoundingClientRect();
+  const focus = innerHeight * .68 - section.top;
+  if (!staticScroll.matches) {
+    let distance = 0;
+    if (focus >= pinPositions[pinPositions.length - 1]) {
+      distance = routeLength;
+    } else if (focus > pinPositions[0]) {
+      let low = 0, high = routeLength;
+      for (let n = 0; n < 12; n++) {
+        const mid = (low + high) / 2;
+        if (paths[1].getPointAtLength(mid).y < focus) low = mid;
+        else high = mid;
+      }
+      distance = (low + high) / 2;
+    }
+    paths[1].style.strokeDashoffset = String(routeLength-distance);
+  }
+  if (!richScroll.matches) return;
+  const depth = bounded(window.scrollY / 240);
+  photoStage.style.setProperty('--photo-depth',String(1.03 - depth * .03));
+  photoStage.style.setProperty('--photo-rise',(-8 * depth)+'px');
+  photoStage.style.setProperty('--cabinet-height',(18 - 10 * depth)+'px');
+  photoStage.style.setProperty('--cabinet-blur',(29 - 12 * depth)+'px');
+  cards.forEach((card,index) => {
+    const unfinished = bounded((pinPositions[index] - focus) / 105);
+    card.style.setProperty('--sheet-pitch',(unfinished * 3.5)+'deg');
+    card.style.setProperty('--sheet-roll',(unfinished * (index % 2 ? 2 : -2))+'deg');
+    card.style.setProperty('--sheet-shadow-y',(5 + unfinished * 6)+'px');
+    card.style.setProperty('--sheet-shadow-blur',(12 + unfinished * 10)+'px');
+  });
+}
+function tracePins() {
+  const section = steps.getBoundingClientRect();
+  const points = cards.map(card => {
+    const pin = card.querySelector('.node').getBoundingClientRect();
+    return [pin.left + pin.width/2 - section.left,pin.top + pin.height/2 - section.top];
+  });
+  pinPositions = points.map(point => point[1]);
+  let drawing = 'M'+points[0].join(' ');
+  for (let i = 1; i < points.length; i++) {
+    const [x,y] = points[i], [previousX,previousY] = points[i-1];
+    const middle = (previousY+y)/2;
+    drawing += ' C'+previousX+' '+middle+' '+x+' '+middle+' '+x+' '+y;
+  }
+  paths.forEach(path => path.setAttribute('d',drawing));
+  routeLength = paths[1].getTotalLength();
+  paths[1].style.strokeDasharray = String(routeLength);
+  paintScroll();
+}
+function queueScroll() { if (!scrollFrame) scrollFrame = requestAnimationFrame(paintScroll); }
+new ResizeObserver(tracePins).observe(steps);
+window.addEventListener('scroll',queueScroll,{passive:true});
+window.addEventListener('resize',queueScroll);
+richScroll.addEventListener('change',queueScroll);
+staticScroll.addEventListener('change',queueScroll);
+tracePins();
 </script>
 <dialog id="file-dialog" aria-labelledby="file-title" aria-describedby="file-description">
   <button type="button" id="close-file" autofocus aria-label="Κλείσιμο φακέλου">×</button>
@@ -525,6 +629,7 @@ new ResizeObserver(routeLayout).observe(steps);window.addEventListener('scroll',
         <ul id="insert-items"></ul>
       </div>
       <button type="button" id="prepare" class="btn btn-primary">Προετοιμασία συνάντησης →</button>
+      <a id="service-page" class="link-arrow" href="/ypiresies/">Αναλυτικά για την υπηρεσία →</a>
     </div>
     <div class="file-cover" aria-hidden="true"><span></span></div>
   </div>
@@ -561,6 +666,8 @@ let closingFile = false;
 function openFile(button) {
   if (dialog.open) return;
   selectedFile = Number(button.dataset.folder);
+  const servicePaths = ['vivlia-fpa','efka','misthodosia','forologikes-diloseis'];
+  document.getElementById('service-page').href='/ypiresies/'+servicePaths[selectedFile]+'/';
   fileButton = button;
   const [title, subtitle, description] = meetingTopics[selectedFile];
   const insert = fileInserts[selectedFile];
@@ -649,13 +756,26 @@ function updateGuide(){const [title,,,first,second]=meetingTopics[Number(topic.v
 const items=[first,second,document.getElementById('papers').value==='yes'?'Ξεχωρίστε όσα έγγραφα έχετε ήδη και σημειώστε τι λείπει.':'Σημειώστε τι γνωρίζετε ήδη και τι χρειάζεστε βοήθεια να βρείτε.',document.getElementById('place').value==='online'?'Έχετε τα σχετικά αρχεία διαθέσιμα στη συσκευή σας για τη συζήτηση.':'Πάρτε μαζί τις σημειώσεις σας και όσα σχετικά έγγραφα έχετε.'];
 document.getElementById('list-title').textContent='Η λίστα σας · '+title;
 document.getElementById('prep-list').replaceChildren(...items.map(text=>{const li=document.createElement('li');li.textContent=text;return li}))}
-document.querySelector('.guide').addEventListener('change',updateGuide);updateGuide();
+document.querySelector('.guide').addEventListener('change',updateGuide);
+function showTransferGuide(focusTopic = false) {
+  topic.value = '5';
+  updateGuide();
+  if (focusTopic) topic.focus({preventScroll:true});
+}
+document.querySelector('.switch-note a[href="#allagi-logisti"]').addEventListener('click',event => {
+  if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) showTransferGuide(true);
+});
+window.addEventListener('hashchange',() => {
+  if (location.hash === '#allagi-logisti') showTransferGuide();
+});
+if (location.hash === '#allagi-logisti') showTransferGuide();
+else {const theme=new URLSearchParams(location.search).get('thema');if(/^[0-5]$/.test(theme))topic.value=theme;updateGuide();}
 document.getElementById('prepare').onclick = () => closeFile(true);
 document.getElementById('print-list').onclick=()=>window.print();
 </script><script>
 const photographs = [
-  ['6964119','Δύο άνθρωποι εξετάζουν μαζί έγγραφα σε ξύλινο τραπέζι'],
   ['6899393','Αίθουσα συναντήσεων με φυσικό φως'],
+  ['6964119','Δύο άνθρωποι εξετάζουν μαζί έγγραφα σε ξύλινο τραπέζι'],
   ['8297220','Χέρια που ελέγχουν ποσά σε λογιστικό φύλλο']
 ];
 const frames = document.querySelector('.photo-frames');

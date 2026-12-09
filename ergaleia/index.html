@@ -1,0 +1,32 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Εργαλεία γραφείου · Παναγιώτης Γεωργίτσος</title><meta name="description" content="Υπολογίστε την αξία ενός παραστατικού ή ετοιμάστε τη λίστα για το πρώτο ραντεβού."><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;650;700;800&amp;family=Golos+Text:wght@400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;650;700;800&amp;display=swap" rel="stylesheet"><link rel="icon" href="/brand/favicon.svg"><link rel="stylesheet" href="/static/inside.css"><link rel="stylesheet" href="/static/other-extra.css"><script src="/static/navigation.js" defer></script></head><body><header class="ihead"><div class="isite ibar"><a href="/" aria-label="Αρχική"><img width="222" height="35" src="/brand/wordmark.svg" alt="Παναγιώτης Γεωργίτσος · Λογιστικό γραφείο"></a><button class="itoggle" aria-expanded="false" aria-controls="inner-menu">Μενού</button><nav class="inav" id="inner-menu" aria-label="Κύρια πλοήγηση"><a href="/grafeio/">Το γραφείο</a><a href="/ypiresies/">Υπηρεσίες</a><a href="/ergaleia/" aria-current="page">Εργαλεία</a><a href="/prothesmies/">Προθεσμίες</a><a href="/epikoinonia/">Επικοινωνία</a></nav></div></header><main class="isite"><nav class="crumb" aria-label="Διαδρομή"><a href="/">Αρχική</a>　/　Εργαλεία γραφείου</nav><div class="ihero plain"><div><h1>Εργαλεία γραφείου</h1><p>Υπολογίστε την αξία ενός παραστατικού ή ετοιμάστε τη λίστα για το πρώτο ραντεβού.</p></div></div><div class="ibody">
+<section class="tool-sheet" id="ypologismos-fpa"><h2>Υπολογισμός ΦΠΑ</h2><p>Εισαγάγετε την αξία και τον συντελεστή του δικού σας παραστατικού.</p>
+<div class="tool-fields"><label>Κατεύθυνση υπολογισμού<select id="tool-mode"><option value="add">Από καθαρή σε τελική αξία</option><option value="extract">Από τελική σε καθαρή αξία</option></select></label>
+<label><span id="amount-caption">Καθαρή αξία (€)</span><input id="tool-amount" type="text" inputmode="decimal" value="100,00" maxlength="16"></label>
+<label>Συντελεστής ΦΠΑ (%)<input id="tool-rate" type="text" inputmode="decimal" value="24" maxlength="5"></label></div>
+<div aria-live="polite" class="tool-results"><p>Ποσό ΦΠΑ <strong id="tool-tax">24,00 €</strong></p><p><span id="total-caption">Τελική αξία</span> <strong id="tool-total">124,00 €</strong></p><small id="tool-error"></small></div></section>
+<section class="info-section"><h2>Πριν από τη συνάντηση</h2><p>Επιλέξτε το θέμα σας και πάρτε μαζί την αντίστοιχη λίστα προετοιμασίας.</p><div class="info-actions"><a href="/odigos/">Ανοίξτε τον οδηγό →</a><a href="/prothesmies/">Βρείτε τις επίσημες εφαρμογές →</a></div></section>
+<script>
+(()=>{
+const byId=id=>document.getElementById(id);
+const amount=byId('tool-amount'),rate=byId('tool-rate'),mode=byId('tool-mode');
+const money=new Intl.NumberFormat('el-GR',{style:'currency',currency:'EUR'});
+function number(text){
+ const value=text.trim();
+ if(!/^\d+(?:[.,]\d{1,2})?$/.test(value)) return NaN;
+ return Number(value.replace(',','.'));
+}
+function update(){
+ const value=number(amount.value),pct=number(rate.value),reverse=mode.value==='extract';
+ const inputOk=Number.isFinite(value)&&value<=9999999999.99;
+ const rateOk=Number.isFinite(pct)&&pct<=100;
+ amount.setAttribute('aria-invalid',String(!inputOk));rate.setAttribute('aria-invalid',String(!rateOk));
+ byId('amount-caption').textContent=reverse?'Τελική αξία (€)':'Καθαρή αξία (€)';
+ byId('total-caption').textContent=reverse?'Καθαρή αξία':'Τελική αξία';
+ if(!inputOk||!rateOk){byId('tool-tax').textContent='—';byId('tool-total').textContent='—';byId('tool-error').textContent='Χρησιμοποιήστε ποσό από 0 έως 9999999999,99 και συντελεστή από 0 έως 100, με έως δύο δεκαδικά ψηφία και χωρίς διαχωριστικό χιλιάδων.';return}
+ const cents=Math.round(value*100),bp=Math.round(pct*100);
+ const total=reverse?Math.round(cents*10000/(10000+bp)):cents+Math.round(cents*bp/10000);
+ byId('tool-tax').textContent=money.format(Math.abs(total-cents)/100);byId('tool-total').textContent=money.format(total/100);byId('tool-error').textContent='';
+}
+for(const input of [amount,rate])input.addEventListener('input',update);mode.addEventListener('change',update);update();
+})();
+</script></div></main><footer class="ifoot"><div class="isite"><a href="/"><img width="222" height="35" src="/brand/wordmark.svg" alt="Παναγιώτης Γεωργίτσος · Λογιστικό γραφείο"></a><nav aria-label="Περισσότερες σελίδες"><a href="/odigos/">Οδηγός συνάντησης</a><a href="/allagi-logisti/">Αλλαγή λογιστή</a><a href="/epikoinonia/">Επικοινωνία</a></nav></div></footer></body></html>
