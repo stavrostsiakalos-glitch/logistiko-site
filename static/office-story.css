@@ -72,7 +72,8 @@
 @media(min-width:850px) and (min-height:620px) and (prefers-reduced-motion:no-preference) {
   .office-story.is-sequenced {display:grid; grid-template-areas: "photo chapters"; align-items: start;}
   .is-sequenced .office-frames {grid-area: photo; display: grid; align-self: start; position: sticky; top: clamp(94px,13vh,125px);}
-  .is-sequenced figure {grid-area: 1/1; transition: opacity .38s ease-out;}
+  .is-sequenced figure {grid-area: 1/1;}
+  .is-sequenced.office-changing figure {transition: opacity .38s ease-out;}
   .is-sequenced figure img {height: clamp(280px,49vh,490px);}
   .is-sequenced .office-second-photo, .is-sequenced[data-chapter="2"] .office-first-photo {opacity: 0; pointer-events: none;}
   .is-sequenced[data-chapter="2"] .office-second-photo {opacity: 1;}

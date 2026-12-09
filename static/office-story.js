@@ -8,10 +8,14 @@
 
   function updateChapter() {
     const centre = window.innerHeight * 0.52;
-    story.dataset.chapter = chapters[1].getBoundingClientRect().top <= centre ? '2' : '1';
+    const chapter = chapters[1].getBoundingClientRect().top <= centre ? '2' : '1';
+    if (story.dataset.chapter && story.dataset.chapter !== chapter) story.classList.add('office-changing');
+    story.dataset.chapter = chapter;
   }
   function configure() {
     if (observer) observer.disconnect();
+    story.classList.remove('office-changing');
+    delete story.dataset.chapter;
     story.classList.toggle('is-sequenced', medium.matches);
     if (!medium.matches) return;
     updateChapter();
