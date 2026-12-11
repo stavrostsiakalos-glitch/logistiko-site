@@ -36,6 +36,25 @@
 .memo-flip .memo-previous {position:absolute;inset:0;visibility:visible}
 .memo-reverse {position:absolute;inset:0;background:linear-gradient(125deg,#c8b8a0 0%,#fff4dc 29%,#f4e8d3 72%,#dfccb2 99%)}
 .memo-flap-shadow {position:absolute;inset:0;filter:drop-shadow(-2px 4px 4px #44312d4a)}
+/* Following the sample link reveals the sheet along the open folder's spine. */
+html:has(.month-memo:target) {scroll-behavior:auto}
+@media screen and (prefers-reduced-motion:no-preference) {
+ .month-memo:target .memo-pocket {
+   transform-origin:left center;
+   animation:memo-arrival .48s cubic-bezier(.17,.72,.24,1) both;
+ }
+ @keyframes memo-arrival {
+   from {transform:perspective(1150px) rotateY(-46deg);filter:brightness(.91)}
+   to {transform:none;filter:none}
+ }
+}
+@media screen and (max-width:590px) and (prefers-reduced-motion:no-preference) {
+ .month-memo:target .memo-pocket {transform-origin:center top;animation-name:memo-arrival-mobile}
+ @keyframes memo-arrival-mobile {
+   from {transform:perspective(950px) rotateX(38deg);filter:brightness(.91)}
+   to {transform:none;filter:none}
+ }
+}
 @media(max-width:740px){
  .memo-intro {grid-template-columns:1fr;gap:12px}
  .memo-intro p {max-width:54ch}
