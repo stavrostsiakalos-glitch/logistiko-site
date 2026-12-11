@@ -6,7 +6,9 @@
 .reach-options section+section{border-top:1px solid var(--line);padding-top:clamp(24px,3vw,38px)}
 .reach-options h2,.reach-paper h2{font:650 clamp(24px,2.9vw,38px)/1.16 var(--display);letter-spacing:-.04em;margin:0}
 .reach-options p{max-width:33ch;margin:12px 0;color:var(--muted)}
+.reach-options address{font-style:normal;font-weight:600}
 .reach-options .reach-phone{font-size:.92rem}
+.reach-options .reach-phone:empty{display:none}
 .reach-link,.reach-edit{display:inline-flex;gap:.5rem;align-items:center;padding-block:.5rem;color:var(--wine);font-weight:650;text-decoration:underline;text-underline-offset:.23em;text-decoration-thickness:1px}
 .reach-layout [hidden]{display:none!important}
 .reach-paper{min-width:0;border:1px solid #e0d7db;border-top:3px solid var(--wine);background:linear-gradient(142deg,#fff 69%,#fcf9fa);box-shadow:0 10px 36px #301c270a;padding:clamp(20px,3vw,44px)}
