@@ -422,12 +422,12 @@ footer {border-top:1px solid #dedadd}
 <link rel="stylesheet" href="/static/finder.css"><script defer src="/static/finder.js"></script><link rel="stylesheet" href="/static/gallery.css"><script defer src="/static/gallery.js"></script><link rel="stylesheet" href="/static/arrival.css"><link rel="stylesheet" href="/static/concierge.css"><script defer src="/static/concierge.js"></script><link rel="stylesheet" href="/static/meeting-shortcuts.css"><link rel="stylesheet" href="/static/hire-case.css"><script defer src="/static/hire-case.js"></script><noscript><style>.service-concierge .concierge-form,.service-concierge #concierge-outcome{display:none!important}</style></noscript><style>.cta .cc-v a{display:inline-block;width:fit-content;color:inherit;font-weight:650;line-height:1.4;text-decoration:underline;text-underline-offset:.19em}
 .cta .cc-v a span{display:inline;font-size:inherit;color:inherit}
 .cta .cc-v a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-</style><link rel="stylesheet" href="/static/site-footer.css"><link rel="stylesheet" href="/static/desk-tools.css"></head>
+</style><link rel="stylesheet" href="/static/site-footer.css"><link rel="stylesheet" href="/static/desk-tools.css"><script defer src="/static/vat-total.js"></script></head>
 <body id="top">
 
 <div class="announce">
   <div class="wrap">
-    <span>Συναντήσεις στην Αθήνα και online</span>
+    <a href="/odigos/">Πριν από την πρώτη συνάντηση <span aria-hidden="true">→</span></a>
     <span class="date" id="todayDate"></span>
   </div>
 </div>
@@ -445,7 +445,7 @@ footer {border-top:1px solid #dedadd}
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <span class="eyebrow">Λογιστικό γραφείο · Αθήνα</span>
+        <span class="eyebrow">Λογιστικό γραφείο</span>
         <h1>Τι σας φέρνει<br><em>στο γραφείο;</em></h1>
         <p class="lead">Μιλήστε μας για τη δήλωσή σας, τα βιβλία της επιχείρησης ή την επόμενη πρόσληψη.</p>
         <div class="hero-cta">
@@ -516,8 +516,8 @@ footer {border-top:1px solid #dedadd}
       <a class="svc" href="/ypiresies/forologikes-diloseis/"><div class="ic">02</div><h3>Φορολογικές δηλώσεις</h3><p>Εξετάζουμε τα εισοδήματα της χρονιάς, τις μισθώσεις και την επαγγελματική σας δραστηριότητα, ώστε να συμπληρωθούν τα έντυπα που σας αφορούν.</p></a>
       <a class="svc" href="/ypiresies/misthodosia/"><div class="ic">03</div><h3>Μισθοδοσία &amp; ΕΡΓΑΝΗ</h3><p>Από την πρόσληψη μέχρι το εκκαθαριστικό, υπολογίζουμε τις αποδοχές και καταχωρίζουμε τις μεταβολές του προσωπικού σας.</p></a>
       <a class="svc" href="/ypiresies/enarxi/"><div class="ic">04</div><h3>Έναρξη επιχείρησης</h3><p>Πριν εκδώσετε το πρώτο σας παραστατικό, συζητάμε τη μορφή της επιχείρησης και οργανώνουμε τις διαδικασίες έναρξης.</p></a>
-      <a class="svc" href="/ypiresies/efka/"><div class="ic">05</div><h3>Ασφαλιστικά &amp; ΕΦΚΑ</h3><p>Διαβάζουμε μαζί το ειδοποιητήριο και εξετάζουμε τι ισχύει για τις εισφορές σας, τις οφειλές ή τη συνταξιοδότησή σας.</p></a>
-      <a class="svc" href="/ypiresies/symvouleftiki/"><div class="ic">06</div><h3>Φορολογικές συμβουλές</h3><p>Εξετάζουμε τη φορολογική πλευρά μιας αγοράς ακινήτου, μιας επένδυσης ή μιας κληρονομιάς. Αν έχει ξεκινήσει έλεγχος, συζητάμε τι σας έχει ζητηθεί.</p></a>
+      <a class="svc" href="/ypiresies/efka/"><div class="ic">05</div><h3>Ασφαλιστικά &amp; ΕΦΚΑ</h3><p>Βρίσκουμε την περίοδο που αφορά το ειδοποιητήριο και τη συγκρίνουμε με τις καταβολές σας.</p></a>
+      <a class="svc" href="/ypiresies/symvouleftiki/"><div class="ic">06</div><h3>Φορολογικές συμβουλές</h3><p>Συζητάμε μια απόφαση που σας απασχολεί, όπως η μίσθωση ενός ακινήτου. Βάζουμε δίπλα δίπλα τις επιλογές και τα στοιχεία που λείπουν.</p></a>
     </div>
     <aside class="switch-note" aria-labelledby="switch-title">
       <div><h3 id="switch-title">Αλλάζετε λογιστή;</h3><p>Στο πρώτο τηλεφώνημα ξεκινάμε από την επόμενη υποχρέωσή σας. Συμφωνούμε από ποια ημερομηνία αναλαμβάνει το νέο γραφείο και ποιος θα χειριστεί ό,τι εκκρεμεί.</p></div>
@@ -530,7 +530,7 @@ footer {border-top:1px solid #dedadd}
   <div class="wrap">
     <div class="sec-head"><span class="sec-num">02</span><span class="eyebrow">Πορεία συνεργασίας</span><h2>Πώς δουλεύουμε μαζί</h2></div>
     <div class="steps">
-      <div class="step"><div class="node"></div><div class="step-sheet"><div class="snum">01</div><div class="swhen">30 λεπτά</div><h3>Ξεκινάμε από την ερώτησή σας</h3><p>Στο πρώτο ραντεβού μάς λέτε τι σας απασχολεί. Αν έχετε μια δήλωση ή ένα ειδοποιητήριο που θέλετε να καταλάβετε, το βλέπουμε μαζί.</p></div></div>
+      <div class="step"><div class="node"></div><div class="step-sheet"><div class="snum">01</div><div class="swhen">Πρώτη συζήτηση</div><h3>Ξεκινάμε από την ερώτησή σας</h3><p>Στο πρώτο ραντεβού μάς λέτε τι σας απασχολεί. Αν έχετε μια δήλωση ή ένα ειδοποιητήριο που θέλετε να καταλάβετε, το βλέπουμε μαζί.</p></div></div>
       <div class="step"><div class="node"></div><div class="step-sheet"><div class="snum">02</div><div class="swhen">Στην αρχή</div><h3>Ανοίγουμε τον φάκελό σας</h3><p>Με την εξουσιοδότησή σας ελέγχουμε τα διαθέσιμα στοιχεία στις ηλεκτρονικές υπηρεσίες. Σας εξηγούμε ποια δικαιολογητικά απομένουν και γιατί τα χρειαζόμαστε.</p></div></div>
       <div class="step"><div class="node"></div><div class="step-sheet"><div class="snum">03</div><div class="swhen">Μέσα στη χρονιά</div><h3>Ξέρετε τι μένει ανοιχτό</h3><p>Για κάθε περίοδο κοιτάμε τις εργασίες που έχουμε συμφωνήσει. Αν λείπει, για παράδειγμα, ένα τιμολόγιο, σας λέμε ποιο είναι και τι θα ολοκληρωθεί μόλις το λάβουμε.</p></div></div>
       <div class="step"><div class="node"></div><div class="step-sheet"><div class="snum">04</div><div class="swhen">Στο τέλος της χρήσης</div><h3>Συζητάμε το αποτέλεσμα</h3><p>Ετοιμάζουμε την ετήσια δήλωση και, όπου απαιτείται, τον ισολογισμό. Στη συνάντησή μας εξηγούμε τα ποσά και όσα χρειάζεται να λάβετε υπόψη για την επόμενη χρονιά.</p></div></div>
@@ -578,9 +578,9 @@ footer {border-top:1px solid #dedadd}
         </article>
         <article class="hire-step">
           <div class="hire-copy">
-            <h3>Τι θα παίρνει κάθε μήνα</h3>
+            <h3>Πώς διαβάζεται το εκκαθαριστικό</h3>
             <p>Ανοίγουμε μαζί ένα δείγμα κατάστασης μισθοδοσίας. Βλέπει πού γράφονται οι αποδοχές, οι κρατήσεις και το ποσό που θα πληρωθεί.</p>
-            <a href="/odigos/?thema=2#list-result">Η λίστα για την πρώτη πρόσληψη <span aria-hidden="true">→</span></a>
+            <a href="/ypiresies/misthodosia/#deigma-misthodosias">Δείτε το εκκαθαριστικό <span aria-hidden="true">→</span></a>
           </div>
           <div class="hire-desk">
             <div class="hire-sheet hire-payslip">
@@ -612,7 +612,13 @@ footer {border-top:1px solid #dedadd}
         <label>Συντελεστής (%)<input id="rate" type="number" min="0" max="100" step=".01" value="24" inputmode="decimal"></label>
       </div>
       <div class="mini-row"><span>Ποσό ΦΠΑ</span><b id="tax">24,00 €</b></div>
-      <div class="sum"><span id="result-label">Τελικό ποσό</span><output id="gross" for="direction net rate" aria-live="polite">124,00 €</output></div>
+      <div class="sum">
+        <span id="result-label">Τελικό ποσό</span>
+        <span class="vat-total">
+          <output id="gross" for="direction net rate" aria-labelledby="result-label" aria-live="polite" aria-atomic="true">124,00 €</output>
+          <span class="vat-face" aria-hidden="true" hidden></span>
+        </span>
+      </div>
       <noscript><p>Ενεργοποιήστε τη JavaScript για να αλλάξετε τον υπολογισμό.</p></noscript>
     </div>
     <nav class="desk-links" aria-label="Οδηγός και προθεσμίες">
@@ -634,7 +640,7 @@ footer {border-top:1px solid #dedadd}
   <div class="wrap">
     <div class="cta">
       <div>
-        <span class="eyebrow">Πρώτο ραντεβού χωρίς χρέωση</span>
+        <span class="eyebrow">Πρώτη συνάντηση</span>
         <h2>Πότε σας βολεύει<br>να μιλήσουμε;</h2>
         <p>Πείτε μας το θέμα που θέλετε να συζητήσουμε. Στο ραντεβού θα σας εξηγήσουμε ποιες εργασίες χρειάζονται και ποια θα είναι η αμοιβή, ώστε να αποφασίσετε αν θέλετε να προχωρήσουμε.</p>
         
@@ -642,7 +648,6 @@ footer {border-top:1px solid #dedadd}
       <div class="cta-contact">
         <div class="cc-item"><div class="cc-k">Επικοινωνία</div><div class="cc-v"><a href="/epikoinonia/#callback-request">Ζητήστε να σας καλέσουμε <span aria-hidden="true">→</span></a><span>Δοκιμαστική φόρμα</span></div></div>
         <div class="cc-item"><div class="cc-k">Προετοιμασία</div><div class="cc-v"><a href="/odigos/">Τι να έχετε μαζί σας <span aria-hidden="true">→</span></a></div></div>
-        <div class="cc-item"><div class="cc-k">Γραφείο</div><div class="cc-v"><b>Αθήνα</b><span>Με ραντεβού ή online</span></div></div>
       </div>
     </div>
   </div>
@@ -651,7 +656,7 @@ footer {border-top:1px solid #dedadd}
 <footer class="office-footer" id="site-footer">
   <div class="of-wrap">
     <div class="of-main">
-      <div class="of-brand"><a class="of-identity" href="/" aria-label="Παναγιώτης Γεωργίτσος · Αρχική"><img src="/brand/wordmark.svg" width="245" height="38" alt="Παναγιώτης Γεωργίτσος · Λογιστικό γραφείο"></a><p class="of-locality">Συναντήσεις στην Αθήνα και με βιντεοκλήση</p></div>
+      <div class="of-brand"><a class="of-identity" href="/" aria-label="Παναγιώτης Γεωργίτσος · Αρχική"><img src="/brand/wordmark.svg" width="245" height="38" alt="Παναγιώτης Γεωργίτσος · Λογιστικό γραφείο"></a></div>
       <nav class="of-group " aria-labelledby="of-office"><span class="of-label" id="of-office">Το γραφείο</span><ul><li><a href="/grafeio/">Γνωρίστε μας</a></li><li><a href="/ypiresies/">Υπηρεσίες</a></li><li><a href="/allagi-logisti/">Αλλαγή λογιστή</a></li></ul></nav>
       <nav class="of-group " aria-labelledby="of-client"><span class="of-label" id="of-client">Για τον πελάτη</span><ul><li><a href="/odigos/">Οδηγός πρώτης συνάντησης</a></li><li><a href="/ergaleia/">Εργαλεία</a></li><li><a href="/prothesmies/">Προθεσμίες</a></li></ul></nav>
       <nav class="of-group of-contact" aria-labelledby="of-contact"><span class="of-label" id="of-contact">Επικοινωνία</span><ul><li><a href="/epikoinonia/#stoicheia">Στοιχεία γραφείου</a></li><li><a href="/epikoinonia/#callback-request">Αίτημα κλήσης</a></li></ul></nav>
@@ -661,10 +666,6 @@ footer {border-top:1px solid #dedadd}
 </footer>
 
 <script>
-const euros=new Intl.NumberFormat('el-GR',{style:'currency',currency:'EUR'});
-function priceSheet(){const net=document.querySelector('#net'),rate=document.querySelector('#rate');const valid=[net,rate].every(field=>Number.isFinite(field.valueAsNumber)&&field.validity.valid);const reverse=document.querySelector('#direction').value==='extract';const cents=Math.round(net.valueAsNumber*100);const result=reverse?Math.round(cents/(1+rate.valueAsNumber/100)):Math.round(cents*(1+rate.valueAsNumber/100));const tax=Math.abs(result-cents)/100;document.querySelector('#amount-label').textContent=reverse?'Τελική αξία (€)':'Καθαρή αξία (€)';document.querySelector('#result-label').textContent=reverse?'Καθαρή αξία':'Τελικό ποσό';document.querySelector('#tax').textContent=valid?euros.format(tax):'—';document.querySelector('#gross').textContent=valid?euros.format(result/100):'—'}
-document.querySelector('#direction').addEventListener('change',priceSheet);document.querySelector('.inputs').addEventListener('input',priceSheet);priceSheet();
-
 const now=new Date();
 const wd=["Κυρ","Δευ","Τρ","Τετ","Πεμ","Παρ","Σαβ"];
 const mo3=["Ιαν","Φεβ","Μαρ","Απρ","Μάι","Ιουν","Ιουλ","Αυγ","Σεπ","Οκτ","Νοε","Δεκ"];
@@ -781,7 +782,7 @@ tracePins();
         <ul id="insert-items"></ul>
         <a class="file-sample" href="/ypiresies/vivlia-fpa/#miniaio-simeioma">
           <span class="file-sample-paper" aria-hidden="true"></span>
-          <span><small>Ενδεικτικό σημείωμα</small><strong>Δείτε τι θα λαμβάνετε κάθε μήνα</strong></span>
+          <span><small>Ενδεικτικό σημείωμα</small><strong>Ξεφυλλίστε το δείγμα του μήνα</strong></span>
           <span class="file-sample-arrow" aria-hidden="true">→</span>
         </a>
       </div>

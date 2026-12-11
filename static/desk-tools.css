@@ -86,3 +86,49 @@
   .desk-layout { grid-template-columns: minmax(0,1fr); }
   .desk-links { margin-top: 25px; }
 }
+
+.vat-total {
+  position: relative;
+  color: var(--wine);
+  font: 28px/1.2 Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: right;
+}
+.desk-ledger .vat-total output { font: inherit; }
+/* The native output carries the accessible value and reserves the final width. */
+.vat-total:has(.vat-face:not([hidden])) output { opacity: 0; }
+.vat-face {
+  position: absolute;
+  top: 0;
+  right: 0;
+  white-space: pre;
+  pointer-events: none;
+  user-select: none;
+}
+.vat-digit {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  perspective: 3em;
+}
+.vat-digit > span { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .vat-digit::before {
+    content: attr(data-before);
+    position: absolute;
+    inset: 0;
+    transform-origin: center bottom;
+    animation: vat-digit-out .24s ease-in-out both;
+  }
+  .vat-digit > span {
+    transform-origin: center top;
+    animation: vat-digit-in .24s ease-out both;
+  }
+  @keyframes vat-digit-out {
+    to { transform: translateY(-100%) rotateX(23deg); opacity: .35; }
+  }
+  @keyframes vat-digit-in {
+    from { transform: translateY(100%) rotateX(-23deg); opacity: .5; }
+  }
+}
